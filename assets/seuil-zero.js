@@ -41,6 +41,7 @@ const STORAGE_KEY = 'existence-seuil-zero-stabilise-v1';
   let phraseTimers = [];
   let letterGlitchTimer = null;
   let letterRestoreTimer = null;
+  let activeGlitchNode = null;
   let phraseNodes = [];
 
   function stopLetterEffects() {
@@ -48,12 +49,14 @@ const STORAGE_KEY = 'existence-seuil-zero-stabilise-v1';
     phraseTimers = [];
     clearInterval(letterGlitchTimer);
     clearTimeout(letterRestoreTimer);
+    if(activeGlitchNode){activeGlitchNode.textContent=activeGlitchNode.dataset.original;activeGlitchNode.classList.remove('letter-glitch');activeGlitchNode=null;}
     letterGlitchTimer = null;
   }
   function splitSentences(message) {
     return (message.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/gu) || []).map(s=>s.trim()).filter(Boolean);
   }
   function glitchOneLetter() {
+    if(activeGlitchNode)return;
     const visible = phraseNodes.filter(n=>n.classList.contains('is-visible'));
     if(!visible.length)return;
     const node=visible[Math.floor(Math.random()*visible.length)];
@@ -64,11 +67,13 @@ const STORAGE_KEY = 'existence-seuil-zero-stabilise-v1';
     const index=slots[Math.floor(Math.random()*slots.length)];
     chars[index]='⟁';
     node.textContent=chars.join('');
+    activeGlitchNode=node;
     node.classList.add('letter-glitch');
     clearTimeout(letterRestoreTimer);
     letterRestoreTimer=setTimeout(()=>{
       node.textContent=original;
       node.classList.remove('letter-glitch');
+      activeGlitchNode=null;
     },100);
   }
   function showLetterSentences(message) {
