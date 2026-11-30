@@ -38,6 +38,61 @@ const STORAGE_KEY = 'existence-seuil-zero-stabilise-v1';
   let stable = false;
   let lastPeriod = null;
 
+  let phraseTimers = [];
+  let letterGlitchTimer = null;
+  let letterRestoreTimer = null;
+  let phraseNodes = [];
+
+  function stopLetterEffects() {
+    phraseTimers.forEach(clearTimeout);
+    phraseTimers = [];
+    clearInterval(letterGlitchTimer);
+    clearTimeout(letterRestoreTimer);
+    letterGlitchTimer = null;
+  }
+  function splitSentences(message) {
+    return (message.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/gu) || []).map(s=>s.trim()).filter(Boolean);
+  }
+  function glitchOneLetter() {
+    const visible = phraseNodes.filter(n=>n.classList.contains('is-visible'));
+    if(!visible.length)return;
+    const node=visible[Math.floor(Math.random()*visible.length)];
+    const original=node.dataset.original;
+    const chars=Array.from(original);
+    const slots=chars.map((ch,i)=>/[A-Za-zÀ-ÿ]/u.test(ch)?i:-1).filter(i=>i>=0);
+    if(!slots.length)return;
+    const index=slots[Math.floor(Math.random()*slots.length)];
+    chars[index]='⟁';
+    node.textContent=chars.join('');
+    node.classList.add('letter-glitch');
+    clearTimeout(letterRestoreTimer);
+    letterRestoreTimer=setTimeout(()=>{
+      node.textContent=original;
+      node.classList.remove('letter-glitch');
+    },100);
+  }
+  function showLetterSentences(message) {
+    stopLetterEffects();
+    text.replaceChildren();
+    phraseNodes=splitSentences(message).map(sentence=>{
+      const span=document.createElement('span');
+      span.className='letter-phrase';
+      span.dataset.original=sentence;
+      span.textContent=sentence;
+      text.appendChild(span);
+      return span;
+    });
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    phraseNodes.forEach((node,i)=>{
+      if(reduced||i===0)node.classList.add('is-visible');
+      else phraseTimers.push(setTimeout(()=>node.classList.add('is-visible'),i*1000));
+    });
+    if(!reduced)letterGlitchTimer=setInterval(()=>{
+      if(Math.random()<.32)glitchOneLetter();
+    },1300);
+  }
+
+
   function messageForNow() {
     return Date.now() >= BASCULE_PARIS_2_DECEMBRE_2026
       ? EXISTENCE_MESSAGES.depuis2Decembre
@@ -84,7 +139,7 @@ const STORAGE_KEY = 'existence-seuil-zero-stabilise-v1';
     clearInterval(scrambleInterval);
     clearTimeout(recoveryTimeout);
     text.className = 'transmission final';
-    text.textContent = messageForNow();
+    showLetterSentences(messageForNow());
     lastPeriod = Date.now() >= BASCULE_PARIS_2_DECEMBRE_2026;
     button.hidden = true;
     slot.hidden = true;
@@ -116,14 +171,15 @@ const STORAGE_KEY = 'existence-seuil-zero-stabilise-v1';
     if (!stable) return;
     const currentPeriod = Date.now() >= BASCULE_PARIS_2_DECEMBRE_2026;
     if (currentPeriod !== lastPeriod) {
-      text.textContent = messageForNow();
+      showLetterSentences(messageForNow());
       lastPeriod = currentPeriod;
     }
   }, 1000);
   window.addEventListener('pageshow', () => {
     if (stable) {
-      text.textContent = messageForNow();
-      lastPeriod = Date.now() >= BASCULE_PARIS_2_DECEMBRE_2026;
+      const currentPeriod=Date.now() >= BASCULE_PARIS_2_DECEMBRE_2026;
+      if(lastPeriod!==currentPeriod)showLetterSentences(messageForNow());
+      lastPeriod=currentPeriod;
     }
   });
 })();

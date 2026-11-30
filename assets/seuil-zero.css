@@ -14,7 +14,7 @@ body{font-family:Consolas,'Courier New',monospace}
 body.warning-active .button-slot{position:fixed;left:50%;top:77%;transform:translateX(-50%);z-index:6}
 body.warning-active .static-layer{animation:none;opacity:0}
 body.warning-active .scanlines{opacity:0}
-.transmission.final{font:500 clamp(24px,2.55vw,36px)/1.56 'Dancing Script','Segoe Script','Brush Script MT',cursive;letter-spacing:.006em;color:#ebdfca;text-shadow:none;animation:none;user-select:text;max-height:none;width:min(1040px,100%);text-align:center;overflow-wrap:normal}
+.transmission.final{font:500 clamp(24px,2.55vw,36px)/1.56 'Vladimir Script','Segoe Script','Brush Script MT',cursive;letter-spacing:.006em;color:#ebdfca;text-shadow:none;animation:none;user-select:text;max-height:none;width:min(1040px,100%);text-align:center;overflow-wrap:normal}
 body.stabilized .threshold{min-height:100dvh;height:auto;overflow-y:auto;padding-top:clamp(36px,7vh,80px);padding-bottom:clamp(36px,7vh,80px)}
 @media(max-width:600px){.transmission.final{font-size:clamp(23px,5.3vw,29px);line-height:1.5;letter-spacing:0}}
 .button-slot{position:relative;z-index:3;min-height:64px;min-width:255px;display:flex;align-items:center;justify-content:center}
@@ -34,3 +34,10 @@ body.stabilized .scanlines{opacity:0}
 @keyframes static-shift{to{background-position:19px 23px}}
 @media(max-width:520px){.threshold{gap:55px}.transmission{font-size:clamp(18px,4.5vw,24px);min-height:150px}.witness{min-width:235px;padding:15px 13px}.button-slot{min-width:235px}}
 @media(prefers-reduced-motion:reduce){.transmission.scramble,.static-layer{animation:none}.witness{transition:none}}
+
+/* Apparition phrase par phrase et scintillement momentané de lettres. */
+.transmission.final{display:block;max-height:none}
+.letter-phrase{display:block;opacity:0;transform:translateY(5px);transition:opacity .45s ease,transform .45s ease;margin:.06em 0}
+.letter-phrase.is-visible{opacity:1;transform:translateY(0)}
+.letter-phrase.letter-glitch{color:#f5e8d6;text-shadow:-1px 0 #ca576d88,1px 0 #5eb3cd88}
+@media(prefers-reduced-motion:reduce){.letter-phrase{transition:none;transform:none}}
