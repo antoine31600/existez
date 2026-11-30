@@ -14,7 +14,9 @@ body{font-family:Consolas,'Courier New',monospace}
 body.warning-active .button-slot{position:fixed;left:50%;top:77%;transform:translateX(-50%);z-index:6}
 body.warning-active .static-layer{animation:none;opacity:0}
 body.warning-active .scanlines{opacity:0}
-.transmission.final{font:normal clamp(21px,3.15vw,34px)/1.65 Georgia,'Times New Roman',serif;letter-spacing:.012em;color:#e2ded8;text-shadow:none;animation:none;user-select:text;max-height:none}
+.transmission.final{font:500 clamp(24px,2.55vw,36px)/1.56 'Dancing Script','Segoe Script','Brush Script MT',cursive;letter-spacing:.006em;color:#ebdfca;text-shadow:none;animation:none;user-select:text;max-height:none;width:min(1040px,100%);text-align:center;overflow-wrap:normal}
+body.stabilized .threshold{min-height:100dvh;height:auto;overflow-y:auto;padding-top:clamp(36px,7vh,80px);padding-bottom:clamp(36px,7vh,80px)}
+@media(max-width:600px){.transmission.final{font-size:clamp(23px,5.3vw,29px);line-height:1.5;letter-spacing:0}}
 .button-slot{position:relative;z-index:3;min-height:64px;min-width:255px;display:flex;align-items:center;justify-content:center}
 .witness{position:relative;min-height:62px;min-width:255px;padding:17px 24px;border:1px solid #965d6d;background:#21131a;color:#e8dfe1;font:12px Consolas,'Courier New',monospace;letter-spacing:.16em;cursor:pointer;white-space:nowrap;transition:transform .13s,opacity .28s,filter .16s,clip-path .16s,background .16s}
 .witness:hover{background:#33202a}
