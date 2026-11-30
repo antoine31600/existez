@@ -1,0 +1,52 @@
+/* EXISTENCE — Deux états de lecture, sans mémoriser le dernier état.
+ * Prophétie + arcane toujours au premier chargement.
+ * Le contenu de l'énigme n'est visible qu'après « Créez la clé ».
+ */
+.existence-key-nav{position:fixed;z-index:110;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(410px,calc(100vw - 32px));display:flex;justify-content:center;pointer-events:none}
+.existence-key-nav[hidden]{display:none!important}
+.existence-key-button{pointer-events:auto;display:block;width:100%;min-height:53px;padding:13px 22px;cursor:pointer;border:1px solid #bca477;color:#f1e4ce;background:linear-gradient(145deg,#201720f2,#0b0b12f5);box-shadow:0 7px 30px #000c,0 0 16px #ac85511d;font:600 12px/1.45 'Courier New',monospace;letter-spacing:.13em;text-align:center;text-transform:uppercase;transition:background .18s,border-color .18s;outline-offset:4px}
+.existence-key-button:hover,.existence-key-button:focus-visible{background:#342331f5;border-color:#e2c38d}
+.existence-key-button[hidden]{display:none!important}
+body.existence-key-enabled .page-shell,body.existence-key-enabled .cipher-page{padding-bottom:max(115px,12vh)}
+/* Ne jamais faire surgir les énigmes simplement parce qu'il est minuit. */
+body:not(.existence-key-mode) #cipher-sequence,
+body:not(.existence-key-mode) #document-arrival,
+body:not(.existence-key-mode) .secret-text,
+body:not(.existence-key-mode) #artifact-mount,
+body:not(.existence-key-mode) #chronicle,
+body:not(.existence-key-mode) #mask-discovery,
+body:not(.existence-key-mode) #staff-mount,
+body:not(.existence-key-mode) #sitter-manuscript,
+body:not(.existence-key-mode) #fragment-gallery,
+body:not(.existence-key-mode) #dice-revelation,
+body:not(.existence-key-mode) #unicode-revelation,
+body:not(.existence-key-mode) #archive-signal,
+body:not(.existence-key-mode) #vault,
+body:not(.existence-key-mode) #video-revelation,
+body:not(.existence-key-mode) #mark-order-revelation,
+body:not(.existence-key-mode) #arcana-text-revelation,
+body:not(.existence-key-mode) #auna-question{display:none!important}
+/* La carte et la prophétie deviennent accessibles à nouveau avec Se remémorer. */
+body.existence-key-mode .prophecy,
+body.existence-key-mode .arcana-space,
+body.existence-key-mode .intrusion{display:none!important}
+body.archive-three #view-actions{display:none!important}
+/* Sur le jour 9, les numéros des étoiles ne doivent jamais apparaître en mode souvenir. */
+body.archive-nine:not(.existence-key-mode) .star-number{display:none!important}
+/* L'indice typographique du jour 6 ne doit pas rester visible dans le souvenir. */
+body.archive-six:not(.existence-key-mode).italics-revealed .secret-text [data-italic]{font-style:normal!important}
+/* Jour 7 : la couleur RGB est réservée au mode énigme. */
+body.archive-seven:not(.existence-key-mode).colors-revealed{background-color:#030305!important}
+body.archive-seven:not(.existence-key-mode).colors-revealed::before,
+body.archive-seven:not(.existence-key-mode).colors-revealed::after{display:block!important}
+body.archive-seven:not(.existence-key-mode).colors-revealed .page-shell{background:transparent!important}
+body.archive-seven:not(.existence-key-mode).colors-revealed .ambient-grain{display:block}
+body.archive-seven.existence-key-mode.colors-revealed{background-color:var(--active-color,#41D92A)}
+body.archive-seven.existence-key-mode.colors-revealed::before,
+body.archive-seven.existence-key-mode.colors-revealed::after{display:none!important}
+/* Le mode énigme des journées sans panneau visible doit rester compréhensible. */
+.existence-key-hint{display:none;position:relative;z-index:3;width:min(740px,calc(100% - 40px));margin:clamp(60px,16vh,135px) auto;text-align:center;color:#bdab91;font:italic clamp(19px,2.9vw,28px)/1.7 Georgia,serif;text-shadow:0 0 15px #0008}
+body.existence-key-mode .existence-key-hint{display:block}
+@media(max-width:620px){.existence-key-nav{bottom:max(12px,env(safe-area-inset-bottom))}.existence-key-button{min-height:48px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.existence-key-button{transition:none}}
+@media print{.existence-key-nav,.existence-key-hint{display:none!important}}
