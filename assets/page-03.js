@@ -1,12 +1,12 @@
 /* PROJET EXISTENCE — JOUR 3
  * Le 4 décembre 2026 à 00 h 00 à Paris = 3 décembre 23 h UTC.
  * Test : ?apercu=4decembre (ne change pas la date réelle).
- * Texte, nom et effets de la carte sont à remplir par le créateur.
+ * La prophétie, l’arcane et l’effet sont intégrés ; noms masqués.
  * Les fichiers GitHub Pages sont publics, même avant la date.
  */
 const REVEAL_COORDINATES_AT = Date.parse('2026-12-03T23:00:00Z');
-const COORDINATES = [[2,3],[-3,-1],[4,0],[-1,4],[3,-3],[-2,2],[1,-4]];
-const COORDINATE_WORD = 'HERAULT'; // Réponse provisoire.
+const COORDINATES = [[-1,-3],[8,4],[4,0],[-4,6],[3,-3],[-3,-5],[7,6]];
+const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
 
 (() => {
   'use strict';
