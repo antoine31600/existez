@@ -2,7 +2,7 @@
  * PROJET EXISTENCE — JOUR V
  * Le 6 décembre 2026 à 00:00 à Paris = 5 décembre 23:00 UTC.
  *
- * Déposer dans le dépôt GitHub les deux PDF :
+ * Les deux PDF de l'énigme sont publiés dans le dépôt :
  *   assets/pdf/jour-05-a.pdf
  *   assets/pdf/jour-05-b.pdf
  *

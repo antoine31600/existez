@@ -8,7 +8,7 @@
   const day=Number(tag && tag.dataset.jour);
   if(!Number.isInteger(day)||day<6||day>23)return;
   const codes={
-    6:['coupable'],7:['gardien'],8:['archiviste'],9:['etoile'],
+    6:['achille'],7:['gardien'],8:['archiviste'],9:['etoile'],
     10:['veille'],11:['viens-a-nous-basile','viensanousbasile'],
     12:['chouette'],13:['opilion'],14:['martyr'],15:['destructeur'],
     16:['porte'],17:['prophetie'],18:['destin'],

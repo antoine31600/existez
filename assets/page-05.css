@@ -4,3 +4,16 @@
 .document-arrival[hidden],.document-arrival [hidden]{display:none!important}
 #document-download{display:inline-block;margin-top:18px;padding:12px 16px;border:1px solid #a88a67;background:#1c161c;color:#e7d5ba;text-decoration:none;font:12px/1.5 monospace}
 #document-download:hover,#document-download:focus-visible{background:#392930}
+
+/* Cinquième transmission : la voix manuscrite d'Auna. */
+.archive-five .prophecy{max-width:1020px;min-height:0}
+.archive-five .prophecy-placeholder{max-width:1000px;font:500 clamp(23px,2.55vw,35px)/1.6 'Segoe Script','Apple Chancery','URW Chancery L','Brush Script MT','Lucida Handwriting',cursive;letter-spacing:.005em;color:#e9dcc8;text-shadow:0 0 15px #d3b17b19}
+.archive-five .prophecy-placeholder p{margin:.1em auto}
+.archive-five .arcana-space{margin-top:58px}
+.archive-five .burning-tree{display:block;width:195px;height:235px;filter:drop-shadow(0 0 8px #bf722d52)}
+.archive-five .burning-tree svg{display:block;width:100%;height:100%}
+.archive-five .tarot-back .hover-invitation{bottom:55px}
+.archive-five .card-front-inner{padding:22px 20px;gap:18px}
+.archive-five .card-roman{font-size:15px;letter-spacing:.15em}
+.archive-five .card-effect{font-size:clamp(13px,2vw,15px);line-height:1.7;max-height:300px}
+@media(max-width:520px){.archive-five .prophecy-placeholder{font-size:clamp(22px,5.3vw,28px);line-height:1.48}.archive-five .burning-tree{height:215px}}
