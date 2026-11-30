@@ -1,0 +1,24 @@
+/* Second day only: formal letter, intrusive blood-writing and pencil hammer. */
+.archive-two .prophecy{max-width:850px;min-height:200px}
+.archive-two .prophecy-placeholder{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:clamp(19px,2.25vw,27px);font-weight:400;line-height:1.75;letter-spacing:.012em;color:#e2dce0;max-width:800px}
+.archive-two .prophecy-placeholder p{margin:0}
+.archive-two .intrusion{position:relative;isolation:isolate;max-width:830px;margin:24px auto 0;padding:14px 16px;text-align:center;color:#a41f2d;font:700 clamp(22px,3.3vw,37px)/1.35 Georgia,serif;letter-spacing:.035em;text-shadow:1px 0 #280004,-1px 0 #ed39466b,0 0 14px #8000099c,2px 3px 2px #120003}
+.archive-two .intrusion::before,.archive-two .intrusion::after{content:attr(data-echo);position:absolute;inset:14px 16px;pointer-events:none;opacity:.45}
+.archive-two .intrusion::before{color:#de213c;clip-path:inset(10% 0 75% 0);transform:translate(2px,-2px);animation:signal-blood-1 6.4s steps(2,end) infinite}
+.archive-two .intrusion::after{color:#260006;clip-path:inset(68% 0 8% 0);transform:translate(-2px,2px);animation:signal-blood-2 7.3s steps(2,end) infinite}
+.archive-two .intrusion .corrupt-letter{position:relative;color:#d12d40;text-decoration:underline wavy #6b0812 1px;text-underline-offset:4px}
+.archive-two .arcana-space{margin-top:44px}
+.archive-two .card-hammer{display:block;position:relative;width:205px;max-width:83%;height:235px;filter:drop-shadow(0 0 5px #b6a58d38)}
+.archive-two .card-hammer svg{display:block;width:100%;height:100%}
+.archive-two .card-hammer .pencil-line{fill:none;stroke:#b8ab96;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.archive-two .card-hammer .secondary-line{fill:none;stroke:#817a75;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.archive-two .card-hammer .galaxy-hatch{fill:none;stroke:#b1acc0;stroke-width:1.15;stroke-linecap:round;opacity:.72}
+.archive-two .card-hammer .galaxy-stars{fill:#c3b5a8;opacity:.8}
+.archive-two .tarot-back .hover-invitation{bottom:65px}
+.archive-two .card-front-inner{padding:27px 18px;gap:15px}
+.archive-two .card-roman{font-size:15px;letter-spacing:.22em;color:#e0c493}
+.archive-two .card-effect{max-height:285px;font-size:clamp(12px,2.5vw,14px);line-height:1.65}
+@keyframes signal-blood-1{0%,94%,100%{transform:translate(0);opacity:.05}95%{transform:translate(4px,-3px);opacity:.66}97%{transform:translate(-3px,2px);opacity:.52}}
+@keyframes signal-blood-2{0%,91%,100%{transform:translate(0);opacity:.06}93%{transform:translate(-5px,3px);opacity:.65}96%{transform:translate(3px,-2px);opacity:.5}}
+@media(max-width:520px){.archive-two .intrusion{margin-top:15px;padding:12px 8px;font-size:clamp(20px,6vw,28px)}.archive-two .intrusion::before,.archive-two .intrusion::after{inset:12px 8px}.archive-two .card-hammer{height:205px}}
+@media(prefers-reduced-motion:reduce){.archive-two .intrusion::before,.archive-two .intrusion::after{animation:none;opacity:.12}}
