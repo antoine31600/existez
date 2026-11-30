@@ -14,3 +14,18 @@ body{font-family:'Courier New',monospace}
 .numeric-four .arcana-space{margin:0 auto;flex:none}
 .numeric-four .tarot-card{font-family:Georgia,'Times New Roman',serif}
 .numeric-four .cipher-sequence{order:1}
+
+/* La prophétie du quatrième jour et le vaisseau en constellation. */
+.numeric-four .cipher-page{gap:44px;justify-content:flex-start;padding:clamp(72px,9vh,112px) 20px 80px;overflow-x:hidden;overflow-y:visible}
+.numeric-four .prophecy{width:min(830px,100%);min-height:0;flex:none;margin:0 auto}
+.numeric-four .prophecy-placeholder{max-width:830px;font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:clamp(19px,2.25vw,27px);line-height:1.72;letter-spacing:.01em;color:#ded8d5}
+.numeric-four .prophecy-placeholder p{margin:0}
+.numeric-four .ship-constellation{display:block;width:min(190px,75%);height:240px;filter:drop-shadow(0 0 8px #c2b0e53b)}
+.numeric-four .ship-constellation svg{width:100%;height:100%;display:block}
+.numeric-four .tarot-back .hover-invitation{bottom:57px}
+.numeric-four .card-front-inner{padding:22px 21px;gap:17px}
+.numeric-four .card-roman{font-size:15px;letter-spacing:.16em}
+.numeric-four .card-effect{max-height:295px;font-size:clamp(12px,2.25vw,14px);line-height:1.7}
+.numeric-four .arcana-space{order:0;margin:0 auto}
+.numeric-four .cipher-sequence{order:1;margin:8px auto 0}
+@media(max-width:520px){.numeric-four .prophecy-placeholder{font-size:clamp(18px,4.6vw,23px)}.numeric-four .ship-constellation{height:208px}.numeric-four .cipher-page{gap:30px;padding-top:75px}}
