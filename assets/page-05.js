@@ -10,7 +10,7 @@
  * sauvegardé dans localStorage pour rester stable lors des actualisations.
  * Un seul téléchargement automatique est tenté par navigateur.
  * Le lien de secours permet de récupérer le document si le navigateur le bloque.
- * Prévisualisation : /existez/basile/?apercu=6decembre
+ * Prévisualisation : /existez/crevasse/?apercu=6decembre
  *
  * Attention : GitHub Pages ne protège pas les deux documents : ils restent
  * récupérables via leurs URL. Le tirage est local au navigateur, non à l'identité.
