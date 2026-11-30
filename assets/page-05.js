@@ -88,8 +88,9 @@ const PDF_DOWNLOADED_KEY = 'existence-v-pdf-downloaded-v1';
   }
 
   function refresh() {
-    if (preview || Date.now() >= DOCUMENT_DATE) deliver();
+    if ((preview || Date.now() >= DOCUMENT_DATE) && document.body.classList.contains('existence-key-mode')) deliver();
   }
+  document.body.addEventListener('existence:key-mode', refresh);
   refresh();
   setInterval(refresh, 1000);
   window.addEventListener('pageshow', refresh);

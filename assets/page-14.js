@@ -25,7 +25,7 @@ const MORSE_AUDIO='../assets/audio/jour-14-spectrogramme-morse.wav?v=2';
  const preview=new URLSearchParams(location.search).get('apercu')==='15decembre';
  let started=false;
  let attempting=false;
- function unlocked(){return preview||Date.now()>=MORSE_REVEAL_AT}
+ function unlocked(){return (preview||Date.now()>=MORSE_REVEAL_AT) && document.body.classList.contains('existence-key-mode')}
  function refresh(){
   if(!unlocked()){
    if(started){audio.pause();audio.removeAttribute('src');audio.load();started=false}
@@ -39,6 +39,7 @@ const MORSE_AUDIO='../assets/audio/jour-14-spectrogramme-morse.wav?v=2';
   try{await audio.play()}catch(error){/* Lecture bloquée avant interaction, ou fichier manquant. */}
   finally{attempting=false}
  }
+ document.body.addEventListener('existence:key-mode',()=>{refresh();play()});
  refresh();setInterval(refresh,1000);
  document.addEventListener('pointerdown',play,{passive:true});
  document.addEventListener('keydown',play);

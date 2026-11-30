@@ -33,7 +33,7 @@ const AUDIO_AFTER = '../assets/audio/jour-10-apres.wav';
     card.setAttribute('aria-label', shown ? 'Revoir le dos de la carte' : 'Retourner la carte de tarot');
   });
 
-  const afterSwitch = () => preview || Date.now() >= SWITCH_AUDIO_AT;
+  const afterSwitch = () => (preview || Date.now() >= SWITCH_AUDIO_AT) && document.body.classList.contains('existence-key-mode');
   const desiredFile = () => afterSwitch() ? AUDIO_AFTER : AUDIO_BEFORE;
 
   function flash() {

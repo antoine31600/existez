@@ -80,7 +80,7 @@ const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
       if (unlocked && !wasUnlocked) {
         buildGrid();
         wasUnlocked = true;
-        show('puzzle');
+        show('archive');
       } else if (!unlocked && wasUnlocked) {
         wasUnlocked = false;
         show('archive');
