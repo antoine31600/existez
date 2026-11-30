@@ -90,7 +90,7 @@ const STORAGE_KEY = 'existence-seuil-zero-stabilise-v1';
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     phraseNodes.forEach((node,i)=>{
       if(reduced||i===0)node.classList.add('is-visible');
-      else phraseTimers.push(setTimeout(()=>node.classList.add('is-visible'),i*1000));
+      else phraseTimers.push(setTimeout(()=>node.classList.add('is-visible'),i*3000));
     });
     if(!reduced)letterGlitchTimer=setInterval(()=>{
       if(Math.random()<.32)glitchOneLetter();

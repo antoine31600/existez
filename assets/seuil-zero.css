@@ -14,7 +14,7 @@ body{font-family:Consolas,'Courier New',monospace}
 body.warning-active .button-slot{position:fixed;left:50%;top:77%;transform:translateX(-50%);z-index:6}
 body.warning-active .static-layer{animation:none;opacity:0}
 body.warning-active .scanlines{opacity:0}
-.transmission.final{font:500 clamp(24px,2.55vw,36px)/1.56 'Vladimir Script','Segoe Script','Brush Script MT',cursive;letter-spacing:.006em;color:#ebdfca;text-shadow:none;animation:none;user-select:text;max-height:none;width:min(1040px,100%);text-align:center;overflow-wrap:normal}
+.transmission.final{font:500 clamp(24px,2.55vw,36px)/1.56 'Segoe Script','Apple Chancery','URW Chancery L','Brush Script MT','Lucida Handwriting',cursive;letter-spacing:.006em;color:#ebdfca;text-shadow:none;animation:none;user-select:text;max-height:none;width:min(1040px,100%);text-align:center;overflow-wrap:normal}
 body.stabilized .threshold{min-height:100dvh;height:auto;overflow-y:auto;padding-top:clamp(36px,7vh,80px);padding-bottom:clamp(36px,7vh,80px)}
 @media(max-width:600px){.transmission.final{font-size:clamp(23px,5.3vw,29px);line-height:1.5;letter-spacing:0}}
 .button-slot{position:relative;z-index:3;min-height:64px;min-width:255px;display:flex;align-items:center;justify-content:center}
