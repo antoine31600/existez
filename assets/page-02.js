@@ -26,6 +26,43 @@ const JOUR_03_DATE_PARIS = Date.parse('2026-12-02T23:00:00Z');
     });
   }
 
+
+  // Une autre voix s'introduit dans la page : brèves lettres corrompues,
+  // toujours restituées à l'identique. L'effet n'affecte pas l'indice du lendemain.
+  const intrusion=document.querySelector('.archive-two .intrusion');
+  if(intrusion && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const original=intrusion.textContent;
+    const glyphs=['▒','▓','╳','⟁','⟟','█'];
+    const positions=Array.from(original).map((char,i)=>/[A-Za-zÀ-ÿ]/u.test(char)?i:-1).filter(i=>i>=0);
+    let restoreTimer=null;
+    let corrupt=false;
+    function restoreIntrusion(){
+      intrusion.textContent=original;
+      intrusion.classList.remove('is-corrupt');
+      corrupt=false;
+    }
+    function corruptIntrusion(){
+      if(corrupt || document.hidden || !positions.length)return;
+      corrupt=true;
+      const text=Array.from(original);
+      const count=1+Math.floor(Math.random()*3);
+      for(let i=0;i<count;i++){
+        const spot=positions[Math.floor(Math.random()*positions.length)];
+        text[spot]=glyphs[Math.floor(Math.random()*glyphs.length)];
+      }
+      intrusion.textContent=text.join('');
+      intrusion.classList.add('is-corrupt');
+      restoreTimer=setTimeout(restoreIntrusion,150+Math.floor(Math.random()*110));
+    }
+    const corruptionInterval=setInterval(()=>{
+      if(Math.random()<.72)corruptIntrusion();
+    },1750);
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden && corrupt){clearTimeout(restoreTimer);restoreIntrusion();}
+    });
+    window.addEventListener('pagehide',()=>clearInterval(corruptionInterval),{once:true});
+  }
+
   let hintNode = null;
   function showDatedHint() {
     const isUnlocked = Date.now() >= JOUR_03_DATE_PARIS;
