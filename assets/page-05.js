@@ -3,7 +3,7 @@
  * Le 6 décembre 2026 à 00:00 à Paris = 5 décembre 23:00 UTC.
  *
  * Les deux PDF de l'énigme sont publiés dans le dépôt :
- *   assets/pdf/CL.pdf
+ *   assets/pdf/Cl.pdf
  *   assets/pdf/EF.pdf
  *
  * Un des deux documents est choisi de manière équiprobable et le choix est
@@ -16,7 +16,7 @@
  * récupérables via leurs URL. Le tirage est local au navigateur, non à l'identité.
  */
 const DOCUMENT_DATE = Date.parse('2026-12-05T23:00:00Z');
-const PDF_FILES = ['../assets/pdf/CL.pdf', '../assets/pdf/EF.pdf'];
+const PDF_FILES = ['../assets/pdf/Cl.pdf', '../assets/pdf/EF.pdf'];
 const PDF_CHOICE_KEY = 'existence-v-pdf-choice-v1';
 const PDF_DOWNLOADED_KEY = 'existence-v-pdf-downloaded-v2';
 
