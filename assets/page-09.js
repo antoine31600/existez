@@ -31,6 +31,7 @@ const STAR_IDS = [2,20,9,39,25,36,17,24,22,14,8,16,4,1,12,28,10,40,6,30,27,37,35
   const sky = document.getElementById('starfield');
   const events = document.getElementById('event-list');
   const chronicle = document.getElementById('chronicle');
+  const toggleEvents = document.getElementById('toggle-events');
   const card = document.getElementById('arcana-button');
   const preview = new URLSearchParams(location.search).get('apercu') === '10decembre';
   if (!sky || !events || !chronicle) return;
@@ -41,6 +42,16 @@ const STAR_IDS = [2,20,9,39,25,36,17,24,22,14,8,16,4,1,12,28,10,40,6,30,27,37,35
     card.setAttribute('aria-pressed', String(shown));
     card.setAttribute('aria-label', shown ? 'Revoir le dos de la carte' : 'Retourner la carte de tarot');
   });
+
+  // Les événements peuvent être repliés pour dégager la vue sur les étoiles.
+  if (toggleEvents) {
+    toggleEvents.addEventListener('click', () => {
+      const expanded = toggleEvents.getAttribute('aria-expanded') === 'true';
+      events.hidden = expanded;
+      toggleEvents.setAttribute('aria-expanded', String(!expanded));
+      toggleEvents.textContent = expanded ? 'Afficher les événements' : 'Cacher les événements';
+    });
+  }
 
   const starLocations = STAR_PATHS.flat().concat(DECO_STARS);
   // Fixed pseudo-random background: same sky for every visit.

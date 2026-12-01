@@ -52,3 +52,8 @@
 .archive-nine .card-roman{font-size:16px;letter-spacing:.17em}
 .archive-nine .card-effect{max-height:250px;font-size:clamp(13px,2.3vw,15px);line-height:1.75}
 @media(max-width:600px){.archive-nine .prophecy-placeholder{font-size:clamp(18px,4.5vw,23px)}.archive-nine .four-point-star{height:215px}}
+
+/* Commande indépendante pour replier / déplier la chronologie sans quitter l'énigme. */
+.archive-nine .toggle-events{display:block;margin:0 auto 27px;padding:11px 21px;max-width:100%;background:#17151edb;border:1px solid #a89371;color:#ebdfcc;font:12px/1.5 'Courier New',monospace;letter-spacing:.08em;cursor:pointer;text-align:center}
+.archive-nine .toggle-events:hover,.archive-nine .toggle-events:focus-visible{background:#302633;border-color:#dfc28d;outline-offset:4px}
+.archive-nine .event-list[hidden]{display:none!important}
