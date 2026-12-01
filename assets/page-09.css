@@ -57,3 +57,6 @@
 .archive-nine .toggle-events{display:block;margin:0 auto 27px;padding:11px 21px;max-width:100%;background:#17151edb;border:1px solid #a89371;color:#ebdfcc;font:12px/1.5 'Courier New',monospace;letter-spacing:.08em;cursor:pointer;text-align:center}
 .archive-nine .toggle-events:hover,.archive-nine .toggle-events:focus-visible{background:#302633;border-color:#dfc28d;outline-offset:4px}
 .archive-nine .event-list[hidden]{display:none!important}
+
+/* Indice sous les événements, uniquement dans la section d'énigme. */
+.archive-nine .timeline-hint{margin:34px auto 0;text-align:center;color:#d4c0a3;font:italic clamp(16px,2vw,21px)/1.6 Georgia,serif;letter-spacing:.025em}
