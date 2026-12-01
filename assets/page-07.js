@@ -27,6 +27,7 @@ const COLOR_DURATION_MS = 3000;
   const card = document.getElementById('arcana-button');
   const preview = new URLSearchParams(location.search).get('apercu') === '8decembre';
   const previewStart = Date.now();
+  const clue = document.getElementById('rgb-word-clue');
   let displayedIndex = -1;
 
   if (card) card.addEventListener('click', () => {
@@ -40,6 +41,7 @@ const COLOR_DURATION_MS = 3000;
     const now = Date.now();
     const revealed = preview || now >= REVEAL_COLORS_AT;
     body.classList.toggle('colors-revealed', revealed);
+    if (clue) clue.hidden = !revealed;
     if (!revealed) { displayedIndex = -1; return; }
     const elapsed = Math.max(0, now - (preview ? previewStart : REVEAL_COLORS_AT));
     const index = Math.floor(elapsed / COLOR_DURATION_MS) % COLOR_CODES.length;

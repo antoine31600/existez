@@ -6,3 +6,21 @@
 .archive-seven.colors-revealed .ambient-grain{display:none}
 .archive-seven.colors-revealed .prophecy-placeholder{padding:14px 22px;background:#09070cba;box-shadow:0 0 40px #09070c66;border-radius:3px}
 .archive-seven.colors-revealed .subtle-index{color:#f1ddc2}
+
+/* Jour VII : prophétie, fusil stylisé et indice RGB révélé le 8 décembre. */
+.archive-seven .prophecy{max-width:900px}
+.archive-seven .prophecy-placeholder{max-width:850px;font:clamp(19px,2.25vw,27px)/1.72 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+.archive-seven .shotgun-sigil{display:flex;align-items:center;justify-content:center;width:min(225px,86%);height:185px;filter:drop-shadow(0 0 7px #d3b5883d)}
+.archive-seven .shotgun-sigil svg{display:block;width:100%;height:auto}
+.archive-seven .tarot-back .hover-invitation{bottom:55px}
+.archive-seven .card-front-inner{padding:23px 20px;gap:17px}
+.archive-seven .card-roman{font-size:15px;letter-spacing:.15em}
+.archive-seven .card-effect{max-height:300px;font-size:clamp(12px,2.2vw,14px);line-height:1.65}
+.archive-seven .rgb-word-clue{position:relative;z-index:2;margin:clamp(60px,12vh,110px) auto 30px;width:min(800px,95%);padding:24px;background:#0b0910db;border:1px solid #9f8a6b77;box-shadow:0 15px 50px #0008;text-align:center}
+.archive-seven .rgb-word-clue p{margin:0;font:clamp(17px,2.4vw,24px)/1.95 Georgia,serif;color:#eee2d0;overflow-wrap:break-word}
+.archive-seven .rgb-word-clue[hidden]{display:none!important}
+.archive-seven:not(.existence-key-mode) .rgb-word-clue{display:none!important}
+.archive-seven .existence-key-hint{display:none!important}
+.archive-seven.existence-key-mode .page-shell{background:transparent!important}
+.archive-seven.existence-key-mode .rgb-word-clue{margin-top:clamp(60px,15vh,130px)}
+@media(max-width:600px){.archive-seven .prophecy-placeholder{font-size:clamp(18px,4.5vw,22px)}.archive-seven .rgb-word-clue{padding:19px 13px}}
