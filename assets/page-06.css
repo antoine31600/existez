@@ -8,3 +8,18 @@
 .archive-six.italics-revealed .secret-text [data-italic]{font-style:italic;color:#e3d8c9;text-shadow:0 0 12px #c59b5923}
 @media(max-width:600px){.archive-six .secret-text{text-align:left;margin-top:58px}}
 @media(prefers-reduced-motion:reduce){.archive-six .secret-text [data-italic]{transition:none}}
+
+/* Jour VI : deux voix séparées et symbole draconique. */
+.archive-six .prophecy-placeholder{max-width:840px;font:clamp(19px,2.25vw,27px)/1.75 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+.archive-six .prophecy{max-width:890px}
+.archive-six .auna-interjection{font:500 clamp(28px,3.4vw,43px)/1.5 "Segoe Script","Apple Chancery","URW Chancery L","Brush Script MT",cursive!important;color:#e2be72!important;letter-spacing:.015em;text-align:center;text-shadow:0 0 13px #c997424f;margin:1.1em auto .2em!important}
+.archive-six .secret-text{max-width:840px;margin:65px auto 35px;text-align:left;line-height:1.9}
+.archive-six .secret-text [data-italic]{font-style:normal;transition:color 1.2s ease,text-shadow 1.2s ease}
+.archive-six.existence-key-mode.italics-revealed .secret-text [data-italic]{font-style:italic;color:#eddec3;text-shadow:0 0 11px #c59b5933}
+.archive-six .dragon-sigil{display:block;width:min(185px,74%);height:236px;filter:drop-shadow(0 0 7px #d6b89030)}
+.archive-six .dragon-sigil svg{display:block;width:100%;height:100%}
+.archive-six .tarot-back .hover-invitation{bottom:55px}
+.archive-six .card-front-inner{padding:26px 21px;gap:17px}
+.archive-six .card-roman{font-size:15px;letter-spacing:.16em}
+.archive-six .card-effect{max-height:300px;font-size:clamp(12px,2.2vw,14px);line-height:1.62}
+@media(max-width:600px){.archive-six .prophecy-placeholder{font-size:clamp(18px,4.4vw,23px)}.archive-six .secret-text{margin-top:50px}.archive-six .dragon-sigil{height:205px}}
