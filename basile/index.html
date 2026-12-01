@@ -1,20 +1,17 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>EXISTENCE — Transmission</title>
-<style>html,body{margin:0;min-height:100%;background:#030305;color:#daceb8;font:18px/1.7 Georgia,serif}main{max-width:590px;margin:0 auto;padding:20vh 24px;text-align:center}</style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>EXISTENCE — Passage</title>
+<style>html{visibility:hidden}html,body{margin:0;min-height:100%;background:#030305}</style>
 <script>
 (() => {
  'use strict';
  const day=5;
- const target="../crevasse/";
- const slug="basile";
- // Minuit à Paris, le jour de la transmission.
  const start=Date.UTC(2026,11,day-1,23,0,0);
  const preview=new URLSearchParams(location.search).get('apercu')===(day+1)+'decembre';
- if (Date.now()>=start || preview) {
-  try { sessionStorage.setItem('existence-route-'+day,slug); } catch (_) {}
-  location.replace(target+location.search+location.hash);
+ if (Date.now()<start && !preview) {
+  location.replace('../erreur/');
+  return;
  }
+ try { sessionStorage.setItem('existence-route-'+day,"basile"); } catch (_) {}
+ location.replace('../crevasse/'+location.search+location.hash);
 })();
-</script></head>
-<body><main><p>EXISTENCE — TRANSMISSION INACCESSIBLE</p><p>Ce chemin ne s’ouvrira qu’une fois son heure venue.</p></main></body></html>
+</script></head><body></body></html>
