@@ -21,8 +21,16 @@ const REVEAL_SKY_AT = Date.parse('2026-12-09T23:00:00Z');
 // Les coordonnées (x,y) représentent des pourcentages du ciel.
 // Identifiants mélangés : aucun numéro ne reflète l'ordre chronologique.
 // L'auteur fournit les événements, le site ne fournit pas leur solution.
-const STAR_PATHS = [[[6,70],[6,28],[12,49],[18,28],[18,70]],[[26,32],[34,32],[38,49],[34,66],[26,66],[22,49]],[[46,70],[46,32],[56,32],[60,39],[60,47],[55,52],[46,52],[53,60],[60,70]],[[68,32],[82,32],[75,32],[75,70]]];
-const DECO_STARS = [[4,14],[20,15],[35,11],[50,10],[65,13],[82,13],[97,78],[3,82],[35,86],[61,87]];
+// Tracés en étoiles uniquement, sans lignes : M (5), O (6), R (9), T (4).
+// Les glyphes partagent une hauteur commune et disposent d'espaces distincts.
+const STAR_PATHS = [
+  [[8,72],[8,30],[15,51],[22,30],[22,72]],              // M
+  [[33,30],[40,30],[44,51],[40,72],[33,72],[29,51]],   // O
+  [[51,72],[51,30],[61,30],[65,41],[61,51],[56,51],[51,51],[59,62],[65,72]], // R
+  [[72,30],[80,30],[88,30],[80,72]]                    // T
+];
+// Dix étoiles de diversion : la numérotation ne révèle pas les lettres.
+const DECO_STARS = [[4,14],[22,15],[37,11],[53,10],[68,13],[89,15],[96,78],[3,86],[39,87],[70,88]];
 const STAR_IDS = [4,13,21,6,27,12,8,16,29,19,18,3,14,24,22,28,25,9,20,11,2,1,26,15,32,30,17,7,10,31,5,34,33,23];
 
 (() => {
