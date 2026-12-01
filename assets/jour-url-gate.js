@@ -1,12 +1,14 @@
-/* EXISTENCE — Retarde uniquement les URL publiques /jour-XX/.
- * Le parcours par les codes reste disponible par les alias du calendrier.
- * GitHub Pages est statique : le code source et les fichiers restent publics.
+/* EXISTENCE — Verrou des transmissions par date (heure de Paris).
+ * Une clé correcte ne peut ouvrir un jour avant sa date.
+ * Les URL directes des jours 6-23 restent publiques deux jours après.
+ * Le mode aperçu demeure réservé aux essais de l'auteur.
+ * GitHub Pages est statique : ce contrôle côté client n'est pas sécurisé.
  */
 (() => {
   'use strict';
   const tag=document.currentScript;
   const day=Number(tag && tag.dataset.jour);
-  if(!Number.isInteger(day)||day<6||day>23)return;
+  if(!Number.isInteger(day)||day<2||day>24)return;
   const codes={
     6:['achille'],7:['gardien','guarden'],8:['archiviste'],9:['etoile'],
     10:['mort'],11:['viens-a-nous-basile','viensanousbasile'],
@@ -19,9 +21,12 @@
   try {hasCode=keys.includes(sessionStorage.getItem('existence-route-'+day));}catch(_){}
   const params=new URLSearchParams(location.search);
   const preview=params.get('apercu')===(day+1)+'decembre';
-  // Deux jours après le jour XX : ex. /jour-7/ le 9 décembre 00:00 Paris.
-  const release=Date.UTC(2026,11,day+1,23,0,0);
-  const allowed=Date.now()>=release||hasCode||preview;
+  // La clé n'est valide qu'à partir de minuit à Paris, le jour XX.
+  const dayStart=Date.UTC(2026,11,day-1,23,0,0);
+  // Les URL publiques /jour-XX/ s'ouvrent librement deux jours plus tard.
+  const publicRelease=Date.UTC(2026,11,day+1,23,0,0);
+  const now=Date.now();
+  const allowed=preview || (now>=dayStart && (hasCode || now>=publicRelease || day<=5 || day===24));
   if(allowed){
     document.documentElement.style.visibility='visible';
     return;
