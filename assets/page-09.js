@@ -6,10 +6,10 @@
  * y compris les leurres, sans distinction visuelle.
  *
  * À COMPLÉTER PAR L'AUTEUR :
- * - Remplacer [ÉVÉNEMENT ...] pour les 40 numéros, y compris ceux inventés.
+ * - Remplacer [ÉVÉNEMENT ...] pour les 34 numéros, y compris les leurres.
  * - Les événements associés aux étoiles du tracé doivent être ordonnables
  *   chronologiquement ; ceux des leurres ne doivent pas perturber la logique.
- * - Les positions correspondent à six lettres du mot de l'auteur, sans lignes affichées.
+ * - Quatre glyphes à reconstituer par les événements, sans traits affichés.
  * - AUCUNE interaction de dessin ou de connexion n'est intégrée.
  *
  * Aperçu : ?apercu=10decembre
@@ -17,13 +17,13 @@
  */
 const REVEAL_SKY_AT = Date.parse('2026-12-09T23:00:00Z');
 
-// Les suites de points constituent six glyphes, séparés par des espaces.
+// Les suites de points constituent quatre glyphes séparés : M, O, R et T.
 // Les coordonnées (x,y) représentent des pourcentages du ciel.
 // Identifiants mélangés : aucun numéro ne reflète l'ordre chronologique.
 // L'auteur fournit les événements, le site ne fournit pas leur solution.
-const STAR_PATHS = [[[5,28],[9,48],[13,70],[17,48],[21,28]],[[35,28],[26,28],[26,49],[33,49],[26,70],[35,70]],[[40,28],[50,28],[45,28],[45,70],[50,70]],[[54,28],[54,49],[54,70],[60,70],[64,70]],[[68,28],[68,49],[68,70],[75,70],[78,70]],[[92,28],[83,28],[83,49],[90,49],[83,70],[92,70]]];
+const STAR_PATHS = [[[6,70],[6,28],[12,49],[18,28],[18,70]],[[26,32],[34,32],[38,49],[34,66],[26,66],[22,49]],[[46,70],[46,32],[56,32],[60,39],[60,47],[55,52],[46,52],[53,60],[60,70]],[[68,32],[82,32],[75,32],[75,70]]];
 const DECO_STARS = [[4,14],[20,15],[35,11],[50,10],[65,13],[82,13],[97,78],[3,82],[35,86],[61,87]];
-const STAR_IDS = [2,20,9,39,25,36,17,24,22,14,8,16,4,1,12,28,10,40,6,30,27,37,35,15,31,3,34,33,26,19,18,7,32,42,5,11,38,21,29,41,23,13];
+const STAR_IDS = [4,13,21,6,27,12,8,16,29,19,18,3,14,24,22,28,25,9,20,11,2,1,26,15,32,30,17,7,10,31,5,34,33,23];
 
 (() => {
   'use strict';
