@@ -5,11 +5,9 @@
  * Après : TOUTES les étoiles de premier plan sont numérotées,
  * y compris les leurres, sans distinction visuelle.
  *
- * À COMPLÉTER PAR L'AUTEUR :
- * - Remplacer [ÉVÉNEMENT ...] pour les 34 numéros, y compris les leurres.
- * - Les événements associés aux étoiles du tracé doivent être ordonnables
- *   chronologiquement ; ceux des leurres ne doivent pas perturber la logique.
- * - Quatre glyphes à reconstituer par les événements, sans traits affichés.
+ * Les 24 événements réels suivent le parcours M → O → R → T.
+ * Les 10 événements fictifs sont affectés aux étoiles leurres.
+ * La liste visible est triée par numéro, jamais par chronologie.
  * - AUCUNE interaction de dessin ou de connexion n'est intégrée.
  *
  * Aperçu : ?apercu=10decembre
@@ -20,7 +18,7 @@ const REVEAL_SKY_AT = Date.parse('2026-12-09T23:00:00Z');
 // Les suites de points constituent quatre glyphes séparés : M, O, R et T.
 // Les coordonnées (x,y) représentent des pourcentages du ciel.
 // Identifiants mélangés : aucun numéro ne reflète l'ordre chronologique.
-// L'auteur fournit les événements, le site ne fournit pas leur solution.
+// La chronologie des 24 vrais événements est dans l'ordre du tracé, mais la liste publique est mélangée par identifiant.
 // Tracés en étoiles uniquement, sans lignes : M (5), O (6), R (9), T (4).
 // Les glyphes partagent une hauteur commune et disposent d'espaces distincts.
 const STAR_PATHS = [
@@ -34,6 +32,43 @@ const STAR_PATHS = [
 // Ils brouillent les silhouettes sans participer aux tracés M, O, R, T.
 const DECO_STARS = [[25,24],[26,55],[25,82],[47,23],[48,57],[47,81],[69,22],[69,53],[69,84],[92,46]];
 const STAR_IDS = [4,13,21,6,27,12,8,16,29,19,18,3,14,24,22,28,25,9,20,11,2,1,26,15,32,30,17,7,10,31,5,34,33,23];
+// Dans le même ordre que STAR_PATHS.flat().concat(DECO_STARS).
+const STAR_EVENTS = [
+  "Festival de Lagrène",
+  "Les parents de Javier meurent",
+  "Le nexus des rêves s'effondre",
+  "Arrivée à Hautelune",
+  "Rentrée des classes",
+  "Alistair obtient un majordome",
+  "La confrérie rouge offre un beau spectacle à Sitter",
+  "La confrérie rouge rencontre sa mascotte",
+  "Rencontre avec le paradoxe",
+  "Bienvenue dans la cité de demain",
+  "Thia et Noham font la rencontre de Narcelia",
+  "Plan pour ressusciter Javier",
+  "Noham subit un interrogatoire musclé",
+  "Fenkkil, pulvérisé",
+  "Caméra en marche",
+  "L'énigme de la toupie",
+  "Le départ de Sarren",
+  "Roger apprend ce qu'est la vraie peur",
+  "Coup d'État",
+  "Le sacrifice de Vorrund",
+  "Roger met fin au règne d'Angstrom",
+  "Vorrund expulse Achille du temple d'Ethune",
+  "Cap vers de nouveaux horizons",
+  "Milbeoss et Xatira",
+  "La rencontre entre Basile et Sarren",
+  "Course de vers des sables dans le désert",
+  "Discussion avec Penro",
+  "Braquage de la banque des bois",
+  "Exploration spatiale",
+  "Le combat de boxe",
+  "Le nexus de l'En Dehors",
+  "La quête de la prêtresse aux yeux bandés",
+  "Le palais blanc",
+  "20 mille lieues sous terre"
+];
 
 (() => {
   'use strict';
@@ -79,7 +114,7 @@ const STAR_IDS = [4,13,21,6,27,12,8,16,29,19,18,3,14,24,22,28,25,9,20,11,2,1,26,
     fragment.appendChild(dot);
   }
 
-  const assigned=starLocations.map(([x,y],i)=>({id:STAR_IDS[i],x,y}));
+  const assigned=starLocations.map(([x,y],i)=>({id:STAR_IDS[i],x,y,event:STAR_EVENTS[i]}));
   for(const star of assigned){
     const dot=document.createElement('span');
     dot.className='constellation-star';
@@ -99,7 +134,7 @@ const STAR_IDS = [4,13,21,6,27,12,8,16,29,19,18,3,14,24,22,28,25,9,20,11,2,1,26,
     id.className='event-id';
     id.textContent=String(star.id).padStart(2,'0')+' —';
     const event=document.createElement('span');
-    event.textContent='[ÉVÉNEMENT '+String(star.id).padStart(2,'0')+' — À REMPLIR]';
+    event.textContent=star.event;
     li.append(id,event);
     events.appendChild(li);
   });
