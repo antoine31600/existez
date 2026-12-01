@@ -23,3 +23,7 @@
 .archive-six .card-roman{font-size:15px;letter-spacing:.16em}
 .archive-six .card-effect{max-height:300px;font-size:clamp(12px,2.2vw,14px);line-height:1.62}
 @media(max-width:600px){.archive-six .prophecy-placeholder{font-size:clamp(18px,4.4vw,23px)}.archive-six .secret-text{margin-top:50px}.archive-six .dragon-sigil{height:205px}}
+
+/* Jour 6 : l'énigme apparaît directement dans la prophétie le 7 décembre. */
+.archive-six .prophecy-placeholder [data-italic]{font-style:normal;transition:color 1.2s ease,text-shadow 1.2s ease}
+.archive-six.italics-revealed .prophecy-placeholder [data-italic]{font-style:italic;color:#eddec3;text-shadow:0 0 11px #c59b5933}
