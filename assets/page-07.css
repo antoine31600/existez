@@ -24,3 +24,10 @@
 .archive-seven.existence-key-mode .page-shell{background:transparent!important}
 .archive-seven.existence-key-mode .rgb-word-clue{margin-top:clamp(60px,15vh,130px)}
 @media(max-width:600px){.archive-seven .prophecy-placeholder{font-size:clamp(18px,4.5vw,22px)}.archive-seven .rgb-word-clue{padding:19px 13px}}
+
+/* Les couleurs RGB doivent remplacer entièrement le décor illustré. */
+body.existence-illustrated.archive-seven.colors-revealed{
+  background:var(--active-color,#41D92A)!important;
+}
+body.existence-illustrated.archive-seven.colors-revealed::before,
+body.existence-illustrated.archive-seven.colors-revealed::after{display:none!important}
