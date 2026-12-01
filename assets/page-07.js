@@ -26,9 +26,11 @@ const COLOR_DURATION_MS = 3000;
   const body = document.body;
   const card = document.getElementById('arcana-button');
   const preview = new URLSearchParams(location.search).get('apercu') === '8decembre';
-  const previewStart = Date.now();
   const clue = document.getElementById('rgb-word-clue');
   let displayedIndex = -1;
+  // La date décide du déblocage, mais le défilement utilise une horloge
+  // monotone : il continue même si Date.now() est figé par une simulation.
+  let animationStart = null;
 
   if (card) card.addEventListener('click', () => {
     const shown = card.classList.toggle('is-revealed');
@@ -42,8 +44,14 @@ const COLOR_DURATION_MS = 3000;
     const revealed = preview || now >= REVEAL_COLORS_AT;
     body.classList.toggle('colors-revealed', revealed);
     if (clue) clue.hidden = !revealed;
-    if (!revealed) { displayedIndex = -1; return; }
-    const elapsed = Math.max(0, now - (preview ? previewStart : REVEAL_COLORS_AT));
+    if (!revealed) {
+      displayedIndex = -1;
+      animationStart = null;
+      body.style.removeProperty('--active-color');
+      return;
+    }
+    if (animationStart === null) animationStart = performance.now();
+    const elapsed = performance.now() - animationStart;
     const index = Math.floor(elapsed / COLOR_DURATION_MS) % COLOR_CODES.length;
     if (index !== displayedIndex) {
       body.style.setProperty('--active-color', COLOR_CODES[index]);
