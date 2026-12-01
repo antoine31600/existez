@@ -30,7 +30,9 @@ const STAR_PATHS = [
   [[72,30],[80,30],[88,30],[80,72]]                    // T
 ];
 // Dix étoiles de diversion : la numérotation ne révèle pas les lettres.
-const DECO_STARS = [[4,14],[22,15],[37,11],[53,10],[68,13],[89,15],[96,78],[3,86],[39,87],[70,88]];
+// Dix leurres répartis principalement dans les espaces entre les lettres.
+// Ils brouillent les silhouettes sans participer aux tracés M, O, R, T.
+const DECO_STARS = [[25,24],[26,55],[25,82],[47,23],[48,57],[47,81],[69,22],[69,53],[69,84],[92,46]];
 const STAR_IDS = [4,13,21,6,27,12,8,16,29,19,18,3,14,24,22,28,25,9,20,11,2,1,26,15,32,30,17,7,10,31,5,34,33,23];
 
 (() => {
