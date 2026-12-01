@@ -1,6 +1,6 @@
-/* EXISTENCE — Navigation entre le souvenir (par défaut) et l'énigme.
- * Aucun choix mémorisé : même en revisitant une ancienne page, elle s'ouvre
- * toujours sur la prophétie et la carte. Ne remplace pas les verrous par date.
+/* EXISTENCE — Une première visite montre la transmission.
+ * Les visites suivantes ouvrent l'énigme dès qu'elle est débloquée.
+ * Les visites sont conservées localement, sans contourner les dates.
  */
 (() => {
  'use strict';
@@ -11,6 +11,14 @@
   const body=document.body;
   const isPreview=new URLSearchParams(location.search).get('apercu') === (day+1)+'decembre';
   const revealAt=Date.UTC(2026,11,day,23,0,0);
+  const visitKey='existence-visited-day-'+day;
+  let previouslyVisited=false;
+  try {
+   previouslyVisited=localStorage.getItem(visitKey)==='1';
+   localStorage.setItem(visitKey,'1');
+  }catch(_) {
+   // Le mode souvenir reste utilisable sans stockage local.
+  }
   const nav=document.createElement('nav');
   nav.className='existence-key-nav';
   nav.setAttribute('aria-label','Navigation entre la transmission et son énigme');
@@ -43,7 +51,7 @@
    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)window.scrollTo(0,0);
    else window.scrollTo({top:0,behavior:'smooth'});
   }
-  function setMode(next){
+  function setMode(next,shouldScroll=true){
    if(next && !available())return;
    const enabled=Boolean(next);
    body.classList.toggle('existence-key-mode',enabled);
@@ -55,24 +63,31 @@
     if(original && !original.hidden)original.click();
    }
    body.dispatchEvent(new CustomEvent('existence:key-mode',{detail:{mode:enabled?'key':'memory'}}));
-   scrollStart();
+   if(shouldScroll)scrollStart();
   }
-  create.addEventListener('click',()=>setMode(true));
-  remember.addEventListener('click',()=>setMode(false));
+  let manuallyRemembered=false;
+  create.addEventListener('click',()=>{manuallyRemembered=false;setMode(true)});
+  remember.addEventListener('click',()=>{manuallyRemembered=true;setMode(false)});
   function refresh(){
    const unlocked=available();
    nav.hidden=!unlocked;
    body.classList.toggle('existence-key-enabled',unlocked);
    if(!unlocked && body.classList.contains('existence-key-mode'))setMode(false);
   }
-  // Important : débuter systématiquement en mode souvenir, même si la date
-  // de l'énigme est déjà passée et que le joueur revient sur la page.
+  // Première visite : souvenir. Visite suivante : énigme si disponible.
   body.classList.remove('existence-key-mode');
   refresh();
-  setInterval(refresh,1000);
-  window.addEventListener('pageshow',()=>{
-   setMode(false);
+  if(previouslyVisited && available())setMode(true,false);
+  setInterval(()=>{
    refresh();
+   // Si un ancien jour est revisité avant son déblocage, basculer
+   // automatiquement dès que l'heure de révélation arrive.
+   if(previouslyVisited && available() && !body.classList.contains('existence-key-mode') && !manuallyRemembered){
+    setMode(true,false);
+   }
+  },1000);
+  window.addEventListener('pageshow',(event)=>{
+   if(event.persisted)refresh();
   });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
