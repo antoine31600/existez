@@ -10,3 +10,14 @@
   .artifact-cursor-ring{position:fixed;left:0;top:0;width:5px;height:5px;border:0;background:#e8c783;border-radius:50%;box-shadow:0 0 5px #e8c78388;transform:translate(-50%,-50%);pointer-events:none;z-index:100;opacity:0;transition:opacity .16s ease}
   .artifact-cursor-ring.is-visible{opacity:1}
 }
+
+/* VIII — La lanterne de l'Hermite, en traits dorés. */
+.archive-eight .prophecy{max-width:910px}
+.archive-eight .prophecy-placeholder{max-width:850px;font:clamp(19px,2.25vw,27px)/1.72 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
+.archive-eight .lantern-sigil{display:flex;align-items:center;justify-content:center;width:min(190px,75%);height:236px;filter:drop-shadow(0 0 7px #d8b36b45)}
+.archive-eight .lantern-sigil svg{display:block;width:100%;height:100%}
+.archive-eight .tarot-back .hover-invitation{bottom:55px}
+.archive-eight .card-front-inner{padding:22px 22px;gap:19px}
+.archive-eight .card-roman{font-size:15px;letter-spacing:.16em}
+.archive-eight .card-effect{max-height:300px;font-size:clamp(12px,2.2vw,14px);line-height:1.67}
+@media(max-width:600px){.archive-eight .prophecy-placeholder{font-size:clamp(18px,4.5vw,23px)}.archive-eight .lantern-sigil{height:205px}}

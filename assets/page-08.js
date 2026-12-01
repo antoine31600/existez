@@ -2,15 +2,14 @@
  * PROJET EXISTENCE — JOUR VIII
  * Activation le 9 décembre 2026 à 00:00 à Paris = 8 décembre 23:00 UTC.
  * Une zone totalement invisible permet de télécharger un fichier SVG.
- * Le mot de l'URL suivante doit être inscrit dans la métadonnée XMP
- * dc:description du fichier assets/archives/fragment-08.svg.
- * Le mot n'a pas été décidé : [MOT_SECRET_A_DEFINIR] est provisoire.
+ * Une phrase-indice est dissimulée dans la métadonnée XMP dc:description
+ * de assets/archives/fragment-08.svg. Sa déduction donne le prochain chemin.
  *
  * Test : ?apercu=9decembre
  * Note : fichiers GitHub Pages publiquement accessibles par URL.
  */
 const REVEAL_ARTIFACT_AT = Date.parse('2026-12-08T23:00:00Z');
-const ARTIFACT_FILE = '../assets/archives/fragment-08.svg?v=2';
+const ARTIFACT_FILE = '../assets/archives/fragment-08.svg?v=3';
 (() => {
  'use strict';
  const card = document.getElementById('arcana-button');
