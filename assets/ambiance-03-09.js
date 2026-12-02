@@ -1,5 +1,5 @@
 /* EXISTENCE — ambiance musicale progressive, jours III à IX.
- * Le son n'est joué que dans la vue de transmission, non dans l'énigme.
+ * La musique continue dans la transmission ET dans l'énigme.
  * Les navigateurs exigent parfois un premier geste utilisateur pour lire du son.
  * Niveau de référence : version corrompue du jour 10 = 0 dB (volume 1).
  * Version non corrompue : ~6,88 LUFS plus forte à la source, compensation -6,88 dB.
@@ -22,10 +22,7 @@
  audio.volume=Math.min(1,CLEAN_GAIN*dayGain);
  document.body.append(audio);
  let trying=false;
- function inPuzzle(){return document.body.classList.contains('existence-key-mode') ||
-   (day===3 && document.body.classList.contains('coordinate-mode'))}
  async function refresh(){
-   if(inPuzzle()){audio.pause();return;}
    if(!audio.paused||trying)return;
    trying=true;
    try{await audio.play()}catch(_){/* L'autoplay dépend du navigateur. */}
