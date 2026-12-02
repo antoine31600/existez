@@ -1,19 +1,14 @@
 /*
  * PROJET EXISTENCE — JOUR X / AUDIO AUTOMATIQUE
- * Remplacer ces deux fichiers lorsque tu les auras fournis :
- *    assets/audio/jour-10-avant.wav
- *    assets/audio/jour-10-apres.wav
- *
- * Le 11 décembre 2026 à 00:00 à Paris = 10 décembre 23:00 UTC.
- * Le second fichier produit un bref éclair lumineux à chaque fin de lecture.
- * Test du second état : ?apercu=11decembre
- *
- * Les navigateurs peuvent interdire l'autoplay avec son avant interaction.
- * Dans ce cas, le son est tenté au premier clic/toucher/touche, sans bouton audio.
+ * Bande sonore fournie : assets/audio/essai.wav (WAV PCM stéréo).
+ * Même musique avant et après le 11 décembre 2026, 00:00 à Paris.
+ * À partir du 11 décembre, un bref éclair se produit après chaque lecture.
+ * Aperçu du second état : ?apercu=11decembre
+ * Le navigateur peut exiger une interaction avant d'autoriser l'audio.
  */
 const SWITCH_AUDIO_AT = Date.parse('2026-12-10T23:00:00Z');
-const AUDIO_BEFORE = '../assets/audio/jour-10-avant.wav';
-const AUDIO_AFTER = '../assets/audio/jour-10-apres.wav';
+const AUDIO_BEFORE = '../assets/audio/essai.wav';
+const AUDIO_AFTER = '../assets/audio/essai.wav';
 
 (() => {
   'use strict';
