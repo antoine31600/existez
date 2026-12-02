@@ -1,13 +1,7 @@
-/*
- * EXISTENCE — JOUR 10.
- * Avant l'énigme : musique non corrompue, compensée à -6,88 dB.
- * Dès le 11 décembre 2026 00:00 à Paris, en mode énigme : musique corrompue,
- * même intensité perçue (mesurée par LUFS), éclat à chaque fin de boucle.
- * ?apercu=11decembre permet de prévisualiser ce second état.
- */
+/* EXISTENCE — transmission X : bande sonore unique, évolution programmée le 11 décembre. */
 const SWITCH_AUDIO_AT = Date.parse('2026-12-10T23:00:00Z');
 const AUDIO_BEFORE = '../assets/audio/jour-10-avant.mp3';
-const AUDIO_AFTER = '../assets/audio/jour-10-apres.mp3';
+const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
 
 (() => {
   'use strict';
@@ -28,7 +22,7 @@ const AUDIO_AFTER = '../assets/audio/jour-10-apres.mp3';
     card.setAttribute('aria-label', shown ? 'Revoir le dos de la carte' : 'Retourner la carte de tarot');
   });
 
-  const afterSwitch = () => (preview || Date.now() >= SWITCH_AUDIO_AT) && document.body.classList.contains('existence-key-mode');
+  const afterSwitch = () => preview || Date.now() >= SWITCH_AUDIO_AT;
   const desiredFile = () => afterSwitch() ? AUDIO_AFTER : AUDIO_BEFORE;
 
   function flash() {
@@ -43,8 +37,7 @@ const AUDIO_AFTER = '../assets/audio/jour-10-apres.mp3';
     const next = desiredFile();
     if (currentFile === next) return false;
     currentFile = next;
-    // Le MP3 non corrompu est ~6,88 LUFS plus fort à la source.
-    // Le fichier corrompu garde son niveau d'origine comme référence.
+    // Conserver un volume perçu comparable entre les deux fichiers.
     audio.volume = next === AUDIO_AFTER ? 1 : CLEAN_GAIN;
     loadingError = false;
     audio.pause();
