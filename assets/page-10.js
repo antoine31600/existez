@@ -1,14 +1,13 @@
 /*
- * PROJET EXISTENCE — JOUR X / AUDIO AUTOMATIQUE
- * Bande sonore chargée : assets/audio/Untitled.mp3 (MP3 stéréo).
- * Même musique avant et après le 11 décembre 2026, 00:00 à Paris.
- * À partir du 11 décembre, un bref éclair se produit après chaque lecture.
- * Aperçu du second état : ?apercu=11decembre
- * Le navigateur peut exiger une interaction avant d'autoriser l'audio.
+ * EXISTENCE — JOUR 10.
+ * Avant l'énigme : musique non corrompue, compensée à -6,88 dB.
+ * Dès le 11 décembre 2026 00:00 à Paris, en mode énigme : musique corrompue,
+ * même intensité perçue (mesurée par LUFS), éclat à chaque fin de boucle.
+ * ?apercu=11decembre permet de prévisualiser ce second état.
  */
 const SWITCH_AUDIO_AT = Date.parse('2026-12-10T23:00:00Z');
-const AUDIO_BEFORE = '../assets/audio/Untitled.mp3';
-const AUDIO_AFTER = '../assets/audio/Untitled.mp3';
+const AUDIO_BEFORE = '../assets/audio/jour-10-avant.mp3';
+const AUDIO_AFTER = '../assets/audio/jour-10-apres.mp3';
 
 (() => {
   'use strict';
@@ -16,6 +15,7 @@ const AUDIO_AFTER = '../assets/audio/Untitled.mp3';
   const card = document.getElementById('arcana-button');
   if (!audio) return;
   const preview = new URLSearchParams(location.search).get('apercu') === '11decembre';
+  const CLEAN_GAIN = Math.pow(10, -6.88 / 20);
   let currentFile = '';
   let loadingError = false;
   let attempting = false;
@@ -43,6 +43,9 @@ const AUDIO_AFTER = '../assets/audio/Untitled.mp3';
     const next = desiredFile();
     if (currentFile === next) return false;
     currentFile = next;
+    // Le MP3 non corrompu est ~6,88 LUFS plus fort à la source.
+    // Le fichier corrompu garde son niveau d'origine comme référence.
+    audio.volume = next === AUDIO_AFTER ? 1 : CLEAN_GAIN;
     loadingError = false;
     audio.pause();
     audio.src = next;
