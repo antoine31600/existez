@@ -1,20 +1,3 @@
-/*
- * PROJET EXISTENCE — JOUR V
- * Le 6 décembre 2026 à 00:00 à Paris = 5 décembre 23:00 UTC.
- *
- * Les deux PDF de l'énigme sont publiés dans le dépôt :
- *   assets/pdf/CL.pdf
- *   assets/pdf/EF.pdf
- *
- * Un des deux documents est choisi de manière équiprobable et le choix est
- * sauvegardé dans localStorage pour rester stable lors des actualisations.
- * Un seul téléchargement automatique est tenté par navigateur.
- * Le lien de secours permet de récupérer le document si le navigateur le bloque.
- * Prévisualisation : /existez/crevasse/?apercu=6decembre
- *
- * Attention : GitHub Pages ne protège pas les deux documents : ils restent
- * récupérables via leurs URL. Le tirage est local au navigateur, non à l'identité.
- */
 const DOCUMENT_DATE = Date.parse('2026-12-05T23:00:00Z');
 const PDF_FILES = ['../assets/pdf/CL.pdf', '../assets/pdf/EF.pdf'];
 const PDF_CHOICE_KEY = 'existence-v-pdf-choice-v1';
@@ -70,7 +53,6 @@ const PDF_DOWNLOADED_KEY = 'existence-v-pdf-downloaded-v2';
     link.hidden = false;
     message.textContent = 'UN DOCUMENT VOUS EST DESTINÉ.';
 
-    // Vérifier l'existence du fichier avant de déclencher un faux téléchargement.
     try {
       const check = await fetch(file, {method:'HEAD', cache:'no-store'});
       if (!check.ok) throw new Error('Document absent');
@@ -78,7 +60,7 @@ const PDF_DOWNLOADED_KEY = 'existence-v-pdf-downloaded-v2';
       if (type.includes('text/html')) throw new Error('Le serveur a retourné une page HTML');
       if (!alreadyDownloaded()) {
         rememberDownload();
-        // Téléchargement initié sans interaction; certains navigateurs le bloquent.
+
         link.click();
       }
     } catch (_) {
