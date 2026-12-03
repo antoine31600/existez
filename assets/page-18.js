@@ -1,12 +1,3 @@
-/*
- * EXISTENCE — JOUR XVIII
- * 19 décembre 2026 à 00:00 heure de Paris = 18 décembre 23:00 UTC.
- * Le code affiché sera associé à des rediffusions de séances de JDR et à
- * des timecodes précis. Aucun identifiant de vidéo ni timecode n'a encore été
- * fourni : les quatre lignes sont des MAQUETTES et non des indices réels.
- * Les joueurs doivent consulter les rediffusions hors du site.
- * Prévisualisation : ?apercu=19decembre
- */
 const ARCHIVE_SIGNAL_AT=Date.parse('2026-12-18T23:00:00Z');
 (() => {
  'use strict';
