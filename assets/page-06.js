@@ -1,13 +1,3 @@
-/*
- * PROJET EXISTENCE — JOUR VI
- * 7 décembre 2026 00:00 à Paris = 6 décembre 2026 23:00 UTC.
- * Texte complet dans la prophétie, puis dans l'énigme :
- * les mots indiqués par data-italic apparaissent en italique au seuil.
- * Les mots acolytes et Morgen sont accompagnés de leurres.
- * L'indice du mail et la réponse de l'URL ne sont PAS inscrits dans la page.
- * Prévisualisation : ?apercu=7decembre
- * Attention : code HTML public, donc balises consultables avant le jour.
- */
 const REVEAL_ITALICS_AT = Date.parse('2026-12-06T23:00:00Z');
 (() => {
   'use strict';
