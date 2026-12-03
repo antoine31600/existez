@@ -1,12 +1,6 @@
-/* PROJET EXISTENCE — JOUR 3
- * Le 4 décembre 2026 à 00 h 00 à Paris = 3 décembre 23 h UTC.
- * Test : ?apercu=4decembre (ne change pas la date réelle).
- * La prophétie, l’arcane et l’effet sont intégrés ; noms masqués.
- * Les fichiers GitHub Pages sont publics, même avant la date.
- */
 const REVEAL_COORDINATES_AT = Date.parse('2026-12-03T23:00:00Z');
 const COORDINATES = [[-1,-3],[8,4],[4,0],[-4,6],[3,-3],[-3,-5],[7,6]];
-const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
+const glyphs = [72,69,82,65,85,76,84];
 
 (() => {
   'use strict';
@@ -37,11 +31,10 @@ const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
     let mode = null;
     let wasUnlocked = false;
 
-    // Ne construire la grille qu'une seule fois.
     function buildGrid() {
       if (grid.children.length !== 0) return;
       const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      const target = new Map(COORDINATES.map(([x,y],i) => [x + ',' + y, COORDINATE_WORD[i]]));
+      const target = new Map(COORDINATES.map(([x,y],i) => [x + ',' + y, String.fromCharCode(glyphs[i])]));
       const fragment = document.createDocumentFragment();
       for (let y=8; y>=-8; y--) {
         for (let x=-8; x<=8; x++) {
@@ -54,14 +47,14 @@ const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
         }
       }
       grid.appendChild(fragment);
-      // Une seule séquence lisible, sans parenthèses ni points-virgules.
+
       sequence.textContent = COORDINATES.map(([x, y]) => x + '/' + y).join('   ');
     }
 
     function show(modeRequested) {
       mode = modeRequested;
       const showingPuzzle = mode === 'puzzle';
-      // Même carte dans les deux états : son retournement et sa face sont conservés.
+
       if (showingPuzzle && arcana.parentElement !== cardMount) cardMount.appendChild(arcana);
       if (!showingPuzzle && arcana.parentElement !== originalParent) originalParent.appendChild(arcana);
       archive.hidden = showingPuzzle;
