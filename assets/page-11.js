@@ -1,7 +1,3 @@
-/* EXISTENCE — Jour XI : à partir du 12 décembre 2026, 00:00 à Paris,
-   une seule image apparaît, sans prophétie, carte ni navigation.
-   Prévisualisation : ?apercu=12decembre
-*/
 const MASK_REVEAL_AT = Date.parse('2026-12-11T23:00:00Z');
 (() => {
  'use strict';
