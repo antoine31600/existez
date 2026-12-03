@@ -1,4 +1,3 @@
-/* EXISTENCE — transmission X : bande sonore unique, évolution programmée le 11 décembre. */
 const SWITCH_AUDIO_AT = Date.parse('2026-12-10T23:00:00Z');
 const AUDIO_BEFORE = '../assets/audio/jour-10-avant.mp3';
 const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
@@ -28,7 +27,7 @@ const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
   function flash() {
     if (!afterSwitch()) return;
     document.body.classList.remove('loop-flash');
-    // Restart CSS animation for every completed loop.
+
     void document.body.offsetWidth;
     document.body.classList.add('loop-flash');
   }
@@ -37,7 +36,7 @@ const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
     const next = desiredFile();
     if (currentFile === next) return false;
     currentFile = next;
-    // Conserver un volume perçu comparable entre les deux fichiers.
+
     audio.volume = next === AUDIO_AFTER ? 1 : CLEAN_GAIN;
     loadingError = false;
     audio.pause();
@@ -62,8 +61,7 @@ const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
     }
   }
 
-  // Contrairement à audio.loop, l'événement ended permet de repérer
-  // précisément la fin de chaque répétition.
+
   audio.addEventListener('ended', () => {
     flash();
     selectFile();
@@ -83,8 +81,7 @@ const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
     if (event.animationName === 'loop-flicker') document.body.classList.remove('loop-flash');
   });
 
-  // Si la politique du navigateur bloque l'autoplay, un geste quelconque
-  // (y compris retourner la carte) tente de débloquer le son.
+
   const unlock = () => { if (blocked || audio.paused) play(); };
   document.addEventListener('pointerdown', unlock, {passive:true});
   document.addEventListener('keydown', unlock);
