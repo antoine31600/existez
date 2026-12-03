@@ -1,13 +1,3 @@
-/*
- * PROJET EXISTENCE — JOUR VIII
- * Activation le 9 décembre 2026 à 00:00 à Paris = 8 décembre 23:00 UTC.
- * Une zone totalement invisible permet de télécharger un fichier SVG.
- * Une phrase-indice est dissimulée dans la métadonnée XMP dc:description
- * de assets/archives/fragment-08.svg. Sa déduction donne le prochain chemin.
- *
- * Test : ?apercu=9decembre
- * Note : fichiers GitHub Pages publiquement accessibles par URL.
- */
 const REVEAL_ARTIFACT_AT = Date.parse('2026-12-08T23:00:00Z');
 const ARTIFACT_FILE = '../assets/archives/fragment-08.svg?v=3';
 (() => {
@@ -22,7 +12,7 @@ const ARTIFACT_FILE = '../assets/archives/fragment-08.svg?v=3';
   card.setAttribute('aria-label',shown ? 'Revoir le dos de la carte' : 'Retourner la carte de tarot');
  });
  function installDiscoveryCursor(link) {
-  // The ring follows the actual pointer, and never intercepts clicks.
+
   if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const ring = document.createElement('div');
   ring.className = 'artifact-cursor-ring';
