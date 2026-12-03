@@ -1,25 +1,6 @@
-/*
- * PROJET EXISTENCE — JOUR XIII / DE SITTER
- *
- * Le 14 décembre 2026 à 00:00, heure de Paris,
- * les phrases sont dévoilées dans le DÉSORDRE.
- *
- * L'auteur fournit le texte exact de De Sitter :
- * chaque phrase doit commencer par une lettre choisie pour le mot secret.
- * La cohérence temporelle doit permettre aux joueurs de reconstruire
- * UN SEUL ordre chronologique ou causal. En lisant les premières lettres
- * dans cet ordre, ils obtiennent le mot de la prochaine URL.
- *
- * Remplacer les six emplacements ci-dessous par les phrases définitives.
- * Le nombre de phrases peut être changé selon la longueur du mot final.
- * Le tableau est déjà mélangé en position, sans affichage d'indices d'ordre.
- *
- * ATTENTION : aucune réponse n'est codée ou vérifiée par le site.
- * Aperçu : ?apercu=14decembre
- */
 const SHOW_DE_SITTER_AT = Date.parse('2026-12-13T23:00:00Z');
-// IMPORTANT : liste dans l'ordre DÉSORDONNÉ visible par les joueurs.
-// Éviter d'inscrire ici une clé révélant l'ordre véritable.
+
+
 const DE_SITTER_SENTENCES = [
  '[PHRASE DE DE SITTER — FRAGMENT À DÉFINIR]',
  '[PHRASE DE DE SITTER — FRAGMENT À DÉFINIR]',
