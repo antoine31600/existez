@@ -1,14 +1,3 @@
-/*
- * EXISTENCE — JOUR XIV : AUDIO À DEUX NIVEAUX
- * Fichier : ../assets/audio/jour-14-spectrogramme-morse.wav
- * Prototype : instruction lisible au spectrogramme, pauses Morse à écouter.
- * Pour l'audio FINAL : sons répétitifs musicaux, silence court/long très net,
- * séparation entre lettres évidente, Morse décodable à l'oreille,
- * sans devoir mesurer chaque pause avec un logiciel.
- * Les navigateurs peuvent empêcher l'autoplay sonore jusqu'à interaction.
- * Le mot de test et l'instruction NE SONT PAS affichés sur la page.
- * L'audio ne comporte volontairement aucun contrôle visible.
- */
 const MORSE_REVEAL_AT=Date.parse('2026-12-14T23:00:00Z'); // 15 décembre minuit, Paris.
 const MORSE_AUDIO='../assets/audio/jour-14-spectrogramme-morse.wav?v=2';
 (() => {
