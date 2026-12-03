@@ -1,23 +1,3 @@
-/*
- * PROJET EXISTENCE — JOUR XII
- * Une mélodie joue dès l'ouverture, si la politique du navigateur l'autorise.
- * Fichier audio à fournir : assets/audio/jour-12-melodie.wav
- * Au 13 décembre 2026 00:00 à Paris (12 décembre 23:00 UTC),
- * cinq lignes apparaissent, avec une lettre associée à chaque hauteur musicale.
- *
- * Une mélodie instrumentale provisoire et la portée correspondante sont fournies.
- * L'auteur peut remplacer le morceau par sa propre composition.
- * Les lettres A à I ci-dessous ne sont qu'un exemple à remplacer.
- *
- * La portée suit la clef de sol standard (sans la dessiner) :
- * lignes de bas en haut E4 G4 B4 D5 F5 ; espaces F4 A4 C5 E5.
- * Les notes choisies pour la mélodie doivent donc correspondre aux hauteurs
- * du tableau LETTERS_BY_PITCH. Éviter deux lettres pour une même hauteur
- * sauf si un deuxième indice permet de les distinguer.
- *
- * Test : ?apercu=13decembre
- * Aucun décodeur, tracé ou note visible avant la date.
- */
 const REVEAL_STAFF_AT = Date.parse('2026-12-12T23:00:00Z');
 const MELODY_FILE = '../assets/audio/jour-12-melodie.wav';
 const LETTERS_BY_PITCH = [
