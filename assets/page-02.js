@@ -1,4 +1,4 @@
-const JOUR_03_MOT_DE_PASSE = 'lunaire'; // PROVISOIRE : adresse /existez/passage/
+const JOUR_03_MOT_DE_PASSE = 'lunaire';
 const JOUR_03_DATE_PARIS = Date.parse('2026-12-02T23:00:00Z');
 
 (() => {
