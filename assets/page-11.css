@@ -5,3 +5,11 @@
 .archive-eleven .mask-link{display:block;width:min(430px,83vw);aspect-ratio:1/1;box-shadow:0 17px 45px #000a;cursor:pointer;outline-offset:7px}
 .archive-eleven .mask-image{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 0 10px #c5a67916)}
 .archive-eleven .mask-link:hover .mask-image,.archive-eleven .mask-link:focus-visible .mask-image{filter:drop-shadow(0 0 12px #c5a67944)}
+
+/* À partir du 12 décembre : le masque est le seul contenu visible. */
+html:has(body.mask-only-page){background:#000!important}
+body.mask-only-page{margin:0!important;min-height:100dvh!important;background:#000!important;display:grid!important;place-items:center!important;overflow:auto;color:transparent}
+body.mask-only-page > :not(.mask-only-shell){display:none!important}
+body.mask-only-page .mask-only-shell{display:grid;place-items:center;box-sizing:border-box;width:100%;min-height:100dvh;padding:0 10px}
+body.mask-only-page .mask-only-link{display:block;width:min(100%,1000px);line-height:0;cursor:default}
+body.mask-only-page .mask-only-image{display:block;width:100%;height:auto;filter:none!important}
