@@ -1,16 +1,3 @@
-/*
- * EXISTENCE — JOUR XXIII
- * Le 24 décembre 2026 à 00:00 heure de Paris = 23 décembre 23:00 UTC,
- * Auna adresse aux joueurs la question finale : « Qui l'a tué ? »
- *
- * SOLUTION RÉSERVÉE À L'AUTEUR : « NOUS ».
- * La participation et la connaissance des joueurs font exister les êtres
- * du JDR ; ils ont également donné existence à la mort d'Auna en l'apprenant.
- * Page finale : /existez/nous/ — à atteindre par déduction de l'URL,
- * SANS bouton de réponse ni validation automatique sur cette page.
- * L'auteur écrira personnellement le texte d'Auna.
- * Aperçu : ?apercu=24decembre
- */
 const AUNA_QUESTION_AT=Date.parse('2026-12-23T23:00:00Z');
 (() => {
  'use strict';
