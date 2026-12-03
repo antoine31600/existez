@@ -11,7 +11,7 @@
   if(!Number.isInteger(day)||day<2||day>24)return;
   const codes={
     6:['achille'],7:['gardien','guarden'],8:['archiviste'],9:['etoile'],
-    10:['mort'],11:['viens-a-nous-basile','viensanousbasile'],
+    10:['mort'],11:['RejoinsNousBasile'],
     12:['chouette'],13:['opilion'],14:['martyr'],15:['destructeur'],
     16:['porte'],17:['prophetie'],18:['destin'],
     20:['justice'],21:['messie'],22:['patamon'],23:['passage']
