@@ -1,4 +1,3 @@
-/* Jour XV : six calques transparents, apparition le 16 décembre, apercu=16decembre. Les tracés utiles sont répartis dans les images. */
 const FRAGMENT_REVEAL_AT=Date.parse('2026-12-15T23:00:00Z');
 const FRAGMENT_FILES=Array.from({length:6},(_,i)=>'../assets/archives/jour-15-calque-'+String(i+1).padStart(2,'0')+'.svg?v=4');
 (() => {
