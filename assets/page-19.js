@@ -1,4 +1,3 @@
-/* Jour XIX : récupération de fichiers endommagés, apercu=20decembre. Résolution documentée dans les notes de l'organisateur, pas dans le code public. */
 const VAULT_REVEAL_AT=Date.parse('2026-12-19T23:00:00Z');
 const F=(name,body)=>({name,body});
 const D=(name,children)=>({name,children});
