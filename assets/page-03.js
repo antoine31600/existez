@@ -56,7 +56,7 @@ const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
       grid.appendChild(fragment);
       for (const [x,y] of COORDINATES) {
         const item = document.createElement('span');
-        item.textContent = '(' + x + ' ; ' + y + ')';
+        item.textContent = x + '/' + y;
         sequence.appendChild(item);
       }
     }
