@@ -1,13 +1,3 @@
-/*
- * EXISTENCE — marques de la grande énigme, JOURS 01 À 21.
- * Les coordonnées (x%, y%) sont relatives à la fenêtre visible (viewport),
- * PAS à la longueur des pages ni à la position du scroll.
- * Pour reconstituer la composition, reporter chaque symbole à la même
- * position sur un support commun au format 100 x 100.
- * Maquette de vérification : les traces, reliées 1–8, 9–16, 17–21,
- * dessinent « MOT ». Ce n'est PAS la solution définitive.
- * Les symboles sont non interactifs, sans lien avec les autres indices.
- */
 (() => {
  'use strict';
  const src=document.currentScript;
