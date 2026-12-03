@@ -9,16 +9,28 @@
   const tag=document.currentScript;
   const day=Number(tag && tag.dataset.jour);
   if(!Number.isInteger(day)||day<2||day>24)return;
-  const codes={
-    6:['achille'],7:['gardien','guarden'],8:['archiviste'],9:['etoile'],
-    10:['mort'],11:['RejoinsNousBasile'],
-    12:['chouette'],13:['opilion'],14:['martyr'],15:['destructeur'],
-    16:['porte'],17:['prophetie'],18:['destin'],
-    20:['justice'],21:['messie'],22:['patamon'],23:['passage']
+  const routes={
+    6: [1144214021],
+    7: [248797917,322301741],
+    8: [3565825577],
+    9: [3299357107],
+    10: [4183121059],
+    11: [3211790404],
+    12: [2053661568],
+    13: [1451521035],
+    14: [3836641290],
+    15: [1203820097],
+    16: [3406399737],
+    17: [1620671687],
+    18: [2164647662],
+    20: [3021258722],
+    21: [1438941371],
+    22: [2268882349],
+    23: [443061475]
   };
-  const keys=codes[day]||[];
+  const finger=value=>{let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   let hasCode=false;
-  try {hasCode=keys.includes(sessionStorage.getItem('existence-route-'+day));}catch(_){}
+  try {const token=sessionStorage.getItem('existence-route-'+day);hasCode=Boolean(token)&& (routes[day]||[]).includes(finger(token));}catch(_){}
   const params=new URLSearchParams(location.search);
   const preview=params.get('apercu')===(day+1)+'decembre';
   // La clé n'est valide qu'à partir de minuit à Paris, le jour XX.
