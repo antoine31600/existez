@@ -54,11 +54,8 @@ const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
         }
       }
       grid.appendChild(fragment);
-      for (const [x,y] of COORDINATES) {
-        const item = document.createElement('span');
-        item.textContent = x + '/' + y;
-        sequence.appendChild(item);
-      }
+      // Une seule séquence lisible, sans parenthèses ni points-virgules.
+      sequence.textContent = COORDINATES.map(([x, y]) => x + '/' + y).join('   ');
     }
 
     function show(modeRequested) {
@@ -80,7 +77,7 @@ const COORDINATE_WORD = 'HERAULT'; // Mot révélé par les sept coordonnées.
       if (unlocked && !wasUnlocked) {
         buildGrid();
         wasUnlocked = true;
-        show('archive');
+        show(preview ? 'puzzle' : 'archive');
       } else if (!unlocked && wasUnlocked) {
         wasUnlocked = false;
         show('archive');
