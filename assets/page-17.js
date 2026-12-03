@@ -1,16 +1,3 @@
-/*
- * EXISTENCE — JOUR XVII / FAUSSE ÉQUATION UNICODE
- * Révélation le 18 décembre 2026 à 00:00, heure de Paris
- * = 17 décembre 2026 à 23:00 UTC.
- *
- * Les deux exemples sont réels : U+0036 => "6", U+0043 => "C".
- * La notation de l'énigme U+(44+45+53+54+49+4E) n'est pas une
- * expression Unicode standard : chaque bloc hexadécimal doit être
- * compris individuellement comme un code U+00XX.
- * Exemple remplacé par le code choisi par l'auteur. À remplacer par le mot définitif.
- * Aucun décodeur ni validateur n'est intégré au site.
- * Prévisualisation : ?apercu=18decembre
- */
 const REVEAL_UNICODE_AT=Date.parse('2026-12-17T23:00:00Z');
 (() => {
  'use strict';
