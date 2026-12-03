@@ -1,12 +1,3 @@
-/*
- * EXISTENCE — JOUR XVI
- * 17 décembre 2026 à 00:00, heure de Paris = 16 décembre 23:00 UTC.
- * Affichage de la formule de dés 1d8+4 sous la prophétie et le tarot.
- * Pas de lancer automatique ou manuel sur la page ; les joueurs utilisent
- * leurs propres dés pour poursuivre l'enquête dans les fiches personnages.
- * L'auteur n'a pas encore fixé la fiche spéciale ni le mot secret.
- * Aperçu : ?apercu=17decembre
- */
 const SHOW_DICE_AT=Date.parse('2026-12-16T23:00:00Z');
 (() => {
  'use strict';
