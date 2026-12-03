@@ -8,3 +8,7 @@
 .archive-ten.loop-flash .page-shell::before{animation:loop-flicker .85s steps(1,end) forwards}
 @keyframes loop-flicker{0%{opacity:0}8%{opacity:.24}12%{opacity:.02}20%{opacity:.39}27%{opacity:0}34%{opacity:.17}38%{opacity:.02}49%{opacity:.32}53%{opacity:.03}60%{opacity:.19}69%{opacity:0}76%{opacity:.11}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.archive-ten.loop-flash .page-shell::before{animation:none}}
+
+/* Sphinx tête-de-mort : sceau de l'arcane X. */
+.archive-ten .death-moth{display:block;width:min(75%,225px);margin:4px auto;opacity:.88;filter:drop-shadow(0 0 10px #bba77b33)}
+.archive-ten .death-moth svg{display:block;width:100%;height:auto;max-height:220px}
