@@ -1,13 +1,3 @@
-/*
- * EXISTENCE — JOUR XX
- * Dévoilement : 21 décembre 2026 à 00:00 heure de Paris,
- * soit 20 décembre 2026 à 23:00 UTC.
- * Prévisualisation : ?apercu=21decembre
- *
- * URL de la vidéo fournie par l'auteur ; les lettres du chat et le profil
- * de jeu sont des éléments à vérifier dans les contenus externes.
- * Ne pas inscrire la solution ou les étapes cachées de l'énigme sur la page.
- */
 const VIDEO_REVEAL_AT=Date.parse('2026-12-20T23:00:00Z');
 const VIDEO_URL='https://www.youtube.com/watch?v=dIpr-SH_Dfo';
 (() => {
