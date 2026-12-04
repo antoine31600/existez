@@ -42,7 +42,7 @@ body{font-family:Georgia,'Times New Roman',serif}
 body.arcana-awake .prophecy-placeholder{color:#e6dbcb;text-shadow:0 0 18px #c39d6536}
 @media(prefers-reduced-motion:reduce){.prophecy-placeholder{transition:none}}
 
-/* Effet page 1 sur le texte de chaque arcane : une phrase toutes les 3 secondes. */
-.card-effect .arcana-sentence{display:block;opacity:0;transform:translateY(5px);transition:opacity .45s ease,transform .45s ease;margin:.08em 0}
-.card-effect .arcana-sentence.is-visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){.card-effect .arcana-sentence{transition:none;transform:none}}
+/* Les phrases narratives se révèlent toutes les 3 secondes, comme au seuil. */
+.page-sentence{display:block;opacity:0;transform:translateY(5px);transition:opacity .45s ease,transform .45s ease;margin:.06em 0}
+.page-sentence.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.page-sentence{opacity:1;transform:none;transition:none}}
