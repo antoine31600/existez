@@ -6,7 +6,7 @@
  'use strict';
  function init() {
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  const split=text => (text.match(/[^.!?]+[.!?]+(?:\\s|$)|[^.!?]+$/gu)||[]).map(s=>s.trim()).filter(Boolean);
+  const split=text => (text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/gu)||[]).map(s=>s.trim()).filter(Boolean);
   for (const card of document.querySelectorAll('.tarot-card')) {
    const effect=card.querySelector('.card-effect');
    if(!effect)continue;
@@ -40,7 +40,6 @@
     });
    });
    if(card.classList.contains('is-revealed'))show();
-   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
