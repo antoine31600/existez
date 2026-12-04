@@ -20,3 +20,8 @@ body{font-family:Georgia,'Times New Roman',serif}
 .gift-download:hover,.gift-download:focus-visible{background:#baa0711c}
 .gift-pending{font:12px/1.8 'Courier New',monospace;letter-spacing:.07em;color:#9c907e}
 .last-locked{min-height:100dvh;display:grid;place-items:center;padding:28px;text-align:center;color:#a59a87;font:12px/2 'Courier New',monospace;letter-spacing:.16em}
+
+/* Même révélation progressive que les autres transmissions. */
+.page-sentence{display:block;opacity:0;transform:translateY(5px);transition:opacity .45s ease,transform .45s ease;margin:.06em 0}
+.page-sentence.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.page-sentence{opacity:1;transform:none;transition:none}}
