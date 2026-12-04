@@ -8,3 +8,7 @@
 .archive-thirteen .sitter-sentence{margin:0;color:#ddd0bf;font:clamp(16px,1.9vw,22px)/1.7 Georgia,'Times New Roman',serif;letter-spacing:.012em}
 .archive-thirteen .sitter-sentence::first-letter{color:#e4c79e}
 @media(max-width:650px){.archive-thirteen .sitter-manuscript{margin-top:50px}.archive-thirteen .sitter-signature{margin-bottom:25px}}
+
+/* Emblème araignée stylisé, dans le dos de l'arcane. */
+.archive-thirteen .spider-sigil{display:block;width:min(74%,220px);margin:6px auto;opacity:.88;filter:drop-shadow(0 0 8px #c9b38b25)}
+.archive-thirteen .spider-sigil svg{display:block;width:100%;height:auto;max-height:220px}
