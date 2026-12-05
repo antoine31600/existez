@@ -37,8 +37,7 @@
   const notes={
    2:'La suite de la transmission n’est pas toujours visible sur la page.',
    7:'Les couleurs se succèdent. À vous de découvrir ce qu’elles portent.',
-   10:'Écoutez ce que la transmission laisse entendre.',
-   14:'Écoutez les sons, puis examinez ce qu’ils dissimulent.'
+   10:'Écoutez ce que la transmission laisse entendre.'
   };
   if(notes[day]){
    const hint=document.createElement('p');
