@@ -4,3 +4,7 @@
 /* Sceau du coeur sur le verso des Amoureux. */
 .archive-fourteen .heart-sigil{display:block;width:min(72%,220px);margin:8px auto;opacity:.9;filter:drop-shadow(0 0 9px #c9b38b22)}
 .archive-fourteen .heart-sigil svg{display:block;width:100%;height:auto;max-height:220px}
+
+/* La prophétie d'Auna reprend exactement la famille manuscrite du jour 1 ; la carte n'est pas affectée. */
+.archive-fourteen .prophecy-placeholder{font-family:'Segoe Script','Apple Chancery','URW Chancery L','Brush Script MT','Lucida Handwriting',cursive; font-weight:500; letter-spacing:.006em; line-height:1.56;font-size:clamp(24px,2.55vw,36px);color:#ebdfca}
+@media(max-width:600px){.archive-fourteen .prophecy-placeholder{font-size:clamp(23px,5.3vw,29px);line-height:1.5;letter-spacing:0}}
