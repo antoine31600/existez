@@ -4,3 +4,7 @@
 .archive-sixteen .dice-revelation{display:flex;align-items:center;justify-content:center;margin:80px auto 20px;padding:30px 18px;max-width:90vw}
 .archive-sixteen .dice-expression{margin:0;font:clamp(40px,8vw,90px)/1.2 'Courier New',monospace;letter-spacing:.11em;color:#e9d2a5;text-shadow:0 0 18px #d5a86a55,0 0 60px #b27f4322;user-select:text}
 @media(max-width:600px){.archive-sixteen .dice-revelation{margin-top:45px}}
+
+/* Sceau du coeur au dos de la Tempérance. */
+.archive-sixteen .heart-sigil{display:block;width:min(72%,220px);margin:8px auto;opacity:.9;filter:drop-shadow(0 0 9px #c9b38b22)}
+.archive-sixteen .heart-sigil svg{display:block;width:100%;height:auto;max-height:220px}
