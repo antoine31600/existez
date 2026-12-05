@@ -8,7 +8,7 @@ const ARCANA_TEXT_REVEAL_AT=Date.parse('2026-12-22T23:00:00Z');
   const flipped=card.classList.toggle('is-revealed');
   document.body.classList.toggle('arcana-awake',flipped);
   card.setAttribute('aria-pressed',String(flipped));
-  card.setAttribute('aria-label',flipped?'Revoir le dos de la carte':'Retourner la carte de tarot');
+  card.setAttribute('aria-label',flipped?'Voir l’autre face de la carte (illustration à venir)':'Revenir à l’effet de la carte');
  });
  function refresh(){if(panel)panel.hidden=!(preview||Date.now()>=ARCANA_TEXT_REVEAL_AT)}
  refresh();setInterval(refresh,1000);window.addEventListener('pageshow',refresh);
