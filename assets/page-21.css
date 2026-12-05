@@ -3,3 +3,7 @@
 .archive-twentyone .mark-order-revelation[hidden]{display:none!important}
 .archive-twentyone .mark-order-revelation{width:min(91vw,860px);margin:75px auto 30px;padding:36px clamp(18px,4vw,50px);border-top:1px solid #c7a56e77;border-bottom:1px solid #c7a56e77;background:linear-gradient(90deg,transparent,#1a151d99,transparent)}
 .archive-twentyone .mark-order-phrase{text-align:center;font:clamp(19px,3vw,29px)/1.9 Georgia,serif;color:#e9d9bb;font-style:italic;margin:0;text-wrap:pretty;text-shadow:0 0 21px #b9937040}
+
+/* Pièce de monnaie, symbole du Monde. */
+.archive-twentyone .coin-sigil{display:block;width:min(75%,225px);margin:7px auto;opacity:.92;filter:drop-shadow(0 0 10px #c9b38b22)}
+.archive-twentyone .coin-sigil svg{display:block;width:100%;height:auto;max-height:225px}
