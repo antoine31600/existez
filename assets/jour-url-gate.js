@@ -25,13 +25,13 @@
     18: [2164647662],
     20: [3021258722],
     21: [1438941371],
-    22: [2268882349],
+    22: [1718896414],
     23: [3408930200],
-    24: [1829745601]
+    24: [2744936234,3936256980]
   };
   const finger=value=>{let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   let hasCode=false;
-  try {const token=sessionStorage.getItem('existence-route-'+day);hasCode=Boolean(token)&& (routes[day]||[]).includes(finger(token));}catch(_){}
+  try {const token=sessionStorage.getItem('existence-route-'+day);hasCode=Boolean(token)&& (routes[day]||[]).includes(finger(token.toLowerCase()));}catch(_){}
   const params=new URLSearchParams(location.search);
   const preview=params.get('apercu')===(day+1)+'decembre'||(day===24&&['23decembre','24decembre'].includes(params.get('apercu')));
   // La clé n'est valide qu'à partir de minuit à Paris, le jour XX.
