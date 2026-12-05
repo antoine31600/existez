@@ -15,10 +15,10 @@
     8: [3565825577],
     9: [3299357107],
     10: [4183121059],
-    11: [3211790404],
+    11: [3875663524],
     12: [2053661568],
     13: [1451521035],
-    14: [8052202],
+    14: [2152632778],
     15: [1203820097],
     16: [3406399737],
     17: [1620671687],
@@ -39,7 +39,9 @@
   // Les URL publiques /jour-XX/ s'ouvrent librement deux jours plus tard.
   const publicRelease=Date.UTC(2026,11,day+1,23,0,0);
   const now=Date.now();
-  const allowed=preview || (now>=dayStart && (hasCode || now>=publicRelease || day<=5));
+  // /nous/ est aussi la clé littérale « nous » vers la conclusion.
+  const isNous=day===24 && location.pathname.replace(/\/+$/,'').endsWith('/nous');
+  const allowed=preview || (now>=dayStart && (hasCode || (isNous && now>=dayStart) || now>=publicRelease || day<=5));
   if(allowed){
     document.documentElement.style.visibility='visible';
     return;
