@@ -6,12 +6,7 @@
  'use strict';
  const src=document.currentScript;
  const day=Number(src&&src.dataset.markDay);
- const positions=[
-  [10,78],[10,25],[14,38],[19,51],[24,38],
-  [28,25],[28,49],[28,78],[48,23],[41,29],[39,42],
-  [39,62],[43,76],[55,76],[60,62],[60,29],
-  [72,24],[81,24],[90,24],[81,29],[81,78]
- ];
+ const positions=[[10,78],[10,25],[14,38],[19,51],[24,38],[74,25],[36,78],[96,51],[50,25],[74,78],[50,50],[82,25],[74,51],[36,25],[82,78],[24,78],[60,25],[36,50],[96,25],[60,78],[96,78]];
  // SVG monochromes : pas de variations d'émojis selon le système utilisé.
  const icons=[
   ['losange','<path d="M12 2 22 12 12 22 2 12Z"/>'],
