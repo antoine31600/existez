@@ -1,0 +1,5 @@
+/* Transition XIII → XIV : aucune carte ni changement de décor. */
+.interlude-thirteen .page-shell{min-height:100dvh;padding:clamp(70px,9vh,115px) 24px 120px}
+.interlude-thirteen .prophecy{max-width:850px;min-height:0;display:block}
+.interlude-thirteen .prophecy-placeholder{max-width:780px;margin:0 auto;font-size:clamp(19px,2.5vw,27px);line-height:1.85}
+.interlude-thirteen .prophecy-placeholder p{margin:0 0 1.5em}
