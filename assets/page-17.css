@@ -7,3 +7,7 @@
 .archive-seventeen .unicode-divider{height:1px;max-width:640px;margin:37px auto;background:linear-gradient(90deg,transparent,#baa17d70,transparent)}
 .archive-seventeen .unicode-question{font-size:clamp(15px,2.9vw,31px);font-weight:400;letter-spacing:.045em;line-height:1.65;overflow-wrap:anywhere;margin:0;text-shadow:0 0 20px #c5986640;user-select:text}
 @media(max-width:620px){.archive-seventeen .unicode-revelation{margin-top:46px}.archive-seventeen .unicode-divider{margin:26px auto}}
+
+/* Rouet de tissage stylisé sur le dos de la Roue de Fortune. */
+.archive-seventeen .spinning-wheel-sigil{display:block;width:min(80%,235px);margin:4px auto;opacity:.93;filter:drop-shadow(0 0 8px #c9b38b25)}
+.archive-seventeen .spinning-wheel-sigil svg{display:block;width:100%;height:auto;max-height:240px}
