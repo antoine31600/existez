@@ -40,6 +40,8 @@ const ARTIFACT_FILE = '../assets/archives/fragment-08.svg?v=3';
   link.download='fragment-08.svg';
   link.className='artifact-fragment';
   link.setAttribute('aria-label','Récupérer le fragment');
+  link.title='Récupérer le fragment';
+  link.textContent='◇';
   installDiscoveryCursor(link);
   mount.append(link);
   mount.hidden=false;
