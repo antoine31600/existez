@@ -9,3 +9,5 @@
 
 /* En attendant le visuel fourni par l'auteur, le verso demeure vierge. */
 .archive-twentytwo .tarot-back-pending{background:radial-gradient(ellipse at center,#211b27 0%,#100e15 75%)}
+
+.archive-twentytwo .manuscript-conclusion{margin:18px 0 0;padding-top:30px;border-top:1px solid #b69e7557;color:#ebd9bd;text-align:center;font:italic clamp(18px,2.5vw,23px)/1.9 Georgia,serif;text-wrap:pretty}
