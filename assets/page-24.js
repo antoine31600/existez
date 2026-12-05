@@ -23,7 +23,7 @@ const PROTOTYPE_URL='';
   const started=previewFirst||Date.now()>=FIRST_PART_AT;
   const finale=previewFinal||Date.now()>=FINAL_UNLOCK_AT;
   if(page)page.hidden=!started;
-  if(first)first.hidden=!started;
+  if(first)first.hidden=!started||finale;
   if(second)second.hidden=!finale;
   if(locked)locked.hidden=started;
  }
