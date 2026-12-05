@@ -7,3 +7,8 @@
 .archive-twentythree .auna-letter p{margin:0}
 .archive-twentythree .auna-final-question{margin:43px 0 5px;color:#f1e2c6;font:italic clamp(27px,5vw,45px)/1.5 Georgia,serif;text-shadow:0 0 20px #b8987052}
 @media(max-width:600px){.archive-twentythree .auna-question{margin-top:48px}}
+
+/* Icône du Fou — dé à vingt faces sur le dos de l'arcane. */
+.archive-twentythree .d20-sigil{display:block;width:min(78%,220px);margin:8px auto;opacity:.95;filter:drop-shadow(0 0 9px #c9b38b22)}
+.archive-twentythree .d20-sigil svg{display:block;width:100%;height:auto;max-height:220px}
+.archive-twentythree .prophecy-placeholder p:last-child{margin-top:1.6em;font-style:italic;color:#f1e2c6}
