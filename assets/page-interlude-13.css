@@ -3,3 +3,7 @@
 .interlude-thirteen .prophecy{max-width:850px;min-height:0;display:block}
 .interlude-thirteen .prophecy-placeholder{max-width:780px;margin:0 auto;font-size:clamp(19px,2.5vw,27px);line-height:1.85}
 .interlude-thirteen .prophecy-placeholder p{margin:0 0 1.5em}
+
+/* Même typographie manuscrite que la transmission finale du jour 1. */
+.interlude-thirteen .prophecy-placeholder{font-family:'Segoe Script','Apple Chancery','URW Chancery L','Brush Script MT','Lucida Handwriting',cursive; font-weight:500; letter-spacing:.006em; line-height:1.56;font-size:clamp(23px,2.55vw,36px);color:#ebdfca}
+@media(max-width:600px){.interlude-thirteen .prophecy-placeholder{font-size:clamp(23px,5.3vw,29px);line-height:1.5;letter-spacing:0}}
