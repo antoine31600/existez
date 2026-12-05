@@ -6,6 +6,7 @@ const VIDEO_URL='https://www.youtube.com/watch?v=dIpr-SH_Dfo';
  const panel=document.getElementById('video-revelation');
  const anchor=document.getElementById('archive-video-link');
  const pending=document.getElementById('archive-video-pending');
+ const palaisLine=document.getElementById('palais-blanc-line');
  const preview=new URLSearchParams(location.search).get('apercu')==='21decembre';
  if(card)card.addEventListener('click',()=>{
   const flipped=card.classList.toggle('is-revealed');
@@ -26,6 +27,10 @@ const VIDEO_URL='https://www.youtube.com/watch?v=dIpr-SH_Dfo';
   pending.hidden=validLink;
   if(validLink)anchor.href=VIDEO_URL;
  }
- function refresh(){if(panel)panel.hidden=!(preview||Date.now()>=VIDEO_REVEAL_AT)}
+ function refresh(){
+  const revealed=preview||Date.now()>=VIDEO_REVEAL_AT;
+  if(panel)panel.hidden=!revealed;
+  if(palaisLine)palaisLine.hidden=!revealed;
+ }
  refresh();setInterval(refresh,1000);window.addEventListener('pageshow',refresh);
 })();
