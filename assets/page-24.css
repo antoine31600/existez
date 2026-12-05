@@ -25,3 +25,8 @@ body{font-family:Georgia,'Times New Roman',serif}
 .page-sentence{display:block;opacity:0;transform:translateY(5px);transition:opacity .45s ease,transform .45s ease;margin:.06em 0}
 .page-sentence.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.page-sentence{opacity:1;transform:none;transition:none}}
+
+/* Le dénouement commence le 23 ; ses contenus finaux seront ajoutés ultérieurement. */
+.final-part-23{width:min(100%,800px);margin:70px auto 0;text-align:center;padding:42px clamp(18px,5vw,62px);border-top:1px solid #aa906457;border-bottom:1px solid #aa906457}
+.final-part-23 .final-part-title{color:#c1ac8b;font:12px/1.7 'Courier New',monospace;letter-spacing:.42em;margin:20px 0 30px}
+.final-part-23 .final-part-placeholder{font:italic clamp(16px,2.1vw,21px)/1.8 Georgia,serif;color:#928675}
