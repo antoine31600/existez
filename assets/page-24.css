@@ -30,3 +30,11 @@ body{font-family:Georgia,'Times New Roman',serif}
 .final-part-23{width:min(100%,800px);margin:70px auto 0;text-align:center;padding:42px clamp(18px,5vw,62px);border-top:1px solid #aa906457;border-bottom:1px solid #aa906457}
 .final-part-23 .final-part-title{color:#c1ac8b;font:12px/1.7 'Courier New',monospace;letter-spacing:.42em;margin:20px 0 30px}
 .final-part-23 .final-part-placeholder{font:italic clamp(16px,2.1vw,21px)/1.8 Georgia,serif;color:#928675}
+
+/* 23 décembre : lettre manuscrite d'Auna ; 24 décembre : fenêtre de téléchargement seule. */
+.final-part-23{margin:52px auto 0;max-width:960px;padding:0 0 45px}
+.final-part-23 .farewell-letter{max-width:900px;margin:auto;padding:20px clamp(12px,3vw,40px);border:0;color:#ebdfca;font:500 clamp(23px,2.55vw,36px)/1.56 'Segoe Script','Apple Chancery','URW Chancery L','Brush Script MT','Lucida Handwriting',cursive;letter-spacing:.006em}
+.final-part-23 .farewell-letter p{margin:0 0 1.2em}
+#final-part-24 .gift{margin:clamp(60px,15vh,140px) auto 0}
+#final-part-24 .gift-area{min-height:270px}
+@media(max-width:600px){.final-part-23 .farewell-letter{font-size:clamp(23px,5.3vw,29px);line-height:1.5;letter-spacing:0}}
