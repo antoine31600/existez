@@ -11,3 +11,7 @@
 /* Pièce de monnaie cosmique au dos de la carte du Monde. */
 .archive-twentyone .coin-sigil{display:block;width:min(76%,230px);margin:6px auto;opacity:.93;filter:drop-shadow(0 0 9px #c9b38b26)}
 .archive-twentyone .coin-sigil svg{display:block;width:100%;height:auto;max-height:230px}
+
+/* Quatre étapes de l'énigme des marques : lisibles sans dévoiler les tracés. */
+.archive-twentyone .mark-order-phrase{text-align:left;font-style:normal;font-size:clamp(17px,2.25vw,22px);line-height:1.85;margin:0 0 1.8em}
+.archive-twentyone .mark-order-phrase:last-child{margin-bottom:0}
