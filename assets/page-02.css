@@ -20,6 +20,9 @@ body{font-family:Georgia,'Times New Roman',serif}
 .tarot-back:hover{filter:brightness(1.2)}
 .card-ornament{position:absolute;left:50%;transform:translateX(-50%);color:#b89e6d;font-size:25px}
 .card-ornament-top{top:30px}.card-ornament-bottom{bottom:26px}
+/* Numéro de l'arcane également visible au dos de chaque carte. */
+.card-back-number{position:absolute;top:66px;left:50%;transform:translateX(-50%);font:13px/1.4 'Courier New',monospace;letter-spacing:.17em;color:#c9b38b;text-align:center;pointer-events:none;z-index:2}
+
 .card-rings{position:relative;width:165px;height:165px;display:block;transform:rotate(-17deg)}
 .card-rings span{position:absolute;inset:24px;border:1px solid #c6ae80ad;border-radius:50%}
 .card-rings span:nth-child(1){transform:rotate(20deg) scaleX(1.25) scaleY(.54)}
