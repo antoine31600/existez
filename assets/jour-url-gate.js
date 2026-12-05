@@ -26,19 +26,20 @@
     20: [3021258722],
     21: [1438941371],
     22: [2268882349],
-    23: [443061475]
+    23: [443061475],
+    24: [1829745601]
   };
   const finger=value=>{let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
   let hasCode=false;
   try {const token=sessionStorage.getItem('existence-route-'+day);hasCode=Boolean(token)&& (routes[day]||[]).includes(finger(token));}catch(_){}
   const params=new URLSearchParams(location.search);
-  const preview=params.get('apercu')===(day+1)+'decembre';
+  const preview=params.get('apercu')===(day+1)+'decembre'||(day===24&&['23decembre','24decembre'].includes(params.get('apercu')));
   // La clé n'est valide qu'à partir de minuit à Paris, le jour XX.
-  const dayStart=Date.UTC(2026,11,day-1,23,0,0);
+  const dayStart=day===24?Date.UTC(2026,11,22,23,0,0):Date.UTC(2026,11,day-1,23,0,0);
   // Les URL publiques /jour-XX/ s'ouvrent librement deux jours plus tard.
   const publicRelease=Date.UTC(2026,11,day+1,23,0,0);
   const now=Date.now();
-  const allowed=preview || (now>=dayStart && (hasCode || now>=publicRelease || day<=5 || day===24));
+  const allowed=preview || (now>=dayStart && (hasCode || now>=publicRelease || day<=5));
   if(allowed){
     document.documentElement.style.visibility='visible';
     return;
