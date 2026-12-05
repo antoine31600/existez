@@ -6,3 +6,6 @@
 .archive-twentytwo .manuscript-entry{margin:0;color:#dfd1b8;font:clamp(17px,2.4vw,22px)/1.9 Georgia,serif;text-align:left;overflow-wrap:anywhere;text-wrap:pretty}
 .archive-twentytwo .manuscript-entry:not(:last-child):after{content:'✧';display:block;text-align:center;font:17px Georgia,serif;color:#ac946d85;margin-top:24px}
 @media(max-width:630px){.archive-twentytwo .arcana-text-revelation{margin-top:46px}}
+
+/* En attendant le visuel fourni par l'auteur, le verso demeure vierge. */
+.archive-twentytwo .tarot-back-pending{background:radial-gradient(ellipse at center,#211b27 0%,#100e15 75%)}
