@@ -15,3 +15,7 @@
 .archive-nineteen .vault-filepath{padding:13px 17px;border-bottom:1px solid #7c6d5245;overflow-wrap:anywhere;color:#ddcaa5}
 .archive-nineteen .vault-preview pre{margin:0;padding:22px 18px 34px;color:#c6c1b4;font:13px/1.85 'Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:690px){.archive-nineteen .vault{margin-top:45px}.archive-nineteen .vault-layout{grid-template-columns:1fr}.archive-nineteen .vault-nav{border-right:0;border-bottom:1px solid #7c6d524d;max-height:340px}.archive-nineteen .vault-preview{min-height:210px}.archive-nineteen .vault-row{font-size:12px}}
+
+/* Pommeau de l'épée brisée, symbole de la carte XIX. */
+.archive-nineteen .broken-pommel-sigil{display:block;width:min(76%,225px);margin:7px auto;opacity:.93;filter:drop-shadow(0 0 9px #c9b38b23)}
+.archive-nineteen .broken-pommel-sigil svg{display:block;width:100%;height:auto;max-height:230px}
