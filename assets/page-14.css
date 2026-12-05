@@ -1,2 +1,6 @@
 /* JOUR XIV — seule l'ambiance sonore accompagne la prophétie et la carte. */
 .archive-fourteen .page-shell{min-height:100dvh;padding-bottom:125px}
+
+/* Sceau du coeur sur le verso des Amoureux. */
+.archive-fourteen .heart-sigil{display:block;width:min(72%,220px);margin:8px auto;opacity:.9;filter:drop-shadow(0 0 9px #c9b38b22)}
+.archive-fourteen .heart-sigil svg{display:block;width:100%;height:auto;max-height:220px}
