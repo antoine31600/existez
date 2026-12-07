@@ -8,6 +8,20 @@ body{font-family:Georgia,'Times New Roman',serif}
 .subtle-index{position:absolute;top:-35px;left:50%;transform:translateX(-50%);color:#b5a4865c;font:12px monospace;letter-spacing:.35em}
 .prophecy-placeholder{max-width:720px;color:#d7d0c9;font-size:clamp(22px,3vw,34px);line-height:1.75;white-space:pre-line;text-wrap:pretty}
 .prophecy-placeholder p{margin:.7em 0}
+/* Panneau de lecture semi-transparent derrière les transmissions, sans toucher aux cartes et énigmes. */
+.prophecy-placeholder{
+  width:100%;
+  padding:clamp(22px,4vw,40px) clamp(20px,4.5vw,46px);
+  background:rgba(24,25,29,.76);
+  border:1px solid rgba(187,174,153,.23);
+  border-radius:4px;
+  box-shadow:0 16px 48px rgba(0,0,0,.27);
+}
+@media(max-width:600px){
+  .prophecy-placeholder{padding:23px 18px;background:rgba(24,25,29,.8)}
+}
+@media print{.prophecy-placeholder{background:transparent;box-shadow:none}}
+
 .arcana-space{display:flex;justify-content:center;align-items:center;max-width:800px;margin:42px auto 0;perspective:1400px}
 .tarot-card{position:relative;display:block;width:min(290px,72vw);height:min(465px,116vw);max-height:465px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;perspective:1400px;outline-offset:8px}
 .tarot-card:focus-visible{outline:2px solid #d6b995}
