@@ -1,5 +1,4 @@
 const REVEAL_STAFF_AT = Date.parse('2026-12-12T23:00:00Z');
-const MELODY_FILE = '../assets/audio/jour-12-melodie.wav';
 const LETTERS_BY_PITCH = [
   {pitch:'F5',letter:'O',x:130,y:64},
   {pitch:'E5',letter:'P',x:217,y:80},
@@ -16,7 +15,6 @@ const LETTERS_BY_PITCH = [
  const card=document.getElementById('arcana-button');
  const mount=document.getElementById('staff-mount');
  const svg=document.getElementById('staff-svg');
- const audio=document.getElementById('melody-audio');
  const preview=new URLSearchParams(location.search).get('apercu')==='13decembre';
  if(card)card.addEventListener('click',()=>{
   const shown=card.classList.toggle('is-revealed');
@@ -41,21 +39,4 @@ const LETTERS_BY_PITCH = [
  }
  function refresh(){if(mount)mount.hidden=!(preview||Date.now()>=REVEAL_STAFF_AT)}
  refresh();setInterval(refresh,1000);window.addEventListener('pageshow',refresh);
- if(audio){
-  audio.src=MELODY_FILE;
-  let trying=false;
-  async function play(){
-   if(!(preview||Date.now()>=REVEAL_STAFF_AT)||!document.body.classList.contains('existence-key-mode')){audio.pause();return;}
-   if(trying||!audio.paused)return;
-   trying=true;
-   try{await audio.play()}catch(e){/* Autoplay interdit ou fichier pas encore fourni. */}
-   finally{trying=false}
-  }
-  play();
-  document.body.addEventListener('existence:key-mode',play);
-  setInterval(play,1000);
-  document.addEventListener('pointerdown',play,{passive:true});
-  document.addEventListener('keydown',play);
-  window.addEventListener('pageshow',play);
- }
 })();
