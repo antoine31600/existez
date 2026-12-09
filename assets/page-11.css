@@ -20,3 +20,14 @@ body.mask-only-page .mask-only-image{display:block;width:100%;height:auto;filter
 .archive-eleven .prophecy-placeholder .poem-stanza-start:not(.poem-invocation){margin-top:1.45em}
 .archive-eleven .music-note-sigil{display:block;width:min(76%,220px);margin:8px auto;opacity:.94;filter:drop-shadow(0 0 11px #c9b38b26)}
 .archive-eleven .music-note-sigil svg{display:block;width:100%;height:auto;max-height:220px}
+
+/* JOUR XI — les entités révèlent progressivement leur nature. */
+.archive-eleven .prophecy-placeholder .poem-line[data-corrupt-stage="0"]{color:#dfd0b8}
+.archive-eleven .prophecy-placeholder .poem-line[data-corrupt-stage="1"]{color:#d5aba0;text-shadow:0 0 3px #8e20202a}
+.archive-eleven .prophecy-placeholder .poem-line[data-corrupt-stage="2"]{color:#df7770;text-shadow:0 0 5px #b3232355;--corrupt-shift:.25px}
+.archive-eleven .prophecy-placeholder .poem-line[data-corrupt-stage="3"]{color:#ed4444;text-shadow:0 0 6px #d0202077,0 0 13px #88000066;--corrupt-shift:.6px}
+.archive-eleven .poem-line[data-corrupt-stage="2"] .page-sentence.is-visible,
+.archive-eleven .poem-line[data-corrupt-stage="3"] .page-sentence.is-visible{display:inline-block;animation:xi-corrupt-flicker 3.4s linear infinite}
+.archive-eleven .corrupt-glyph{color:#ff5555;text-shadow:0 0 6px #ff252580,0 0 12px #90000066}
+@keyframes xi-corrupt-flicker{0%,18%,22%,100%{transform:translateX(0)}19%{transform:translateX(var(--corrupt-shift))}20%{transform:translateX(calc(-1 * var(--corrupt-shift)))}}
+@media(prefers-reduced-motion:reduce){.archive-eleven .poem-line .page-sentence.is-visible{animation:none!important}}
