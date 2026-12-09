@@ -12,3 +12,14 @@
 /* Sphinx tête-de-mort : sceau de l'arcane X. */
 .archive-ten .death-moth{display:block;width:min(75%,225px);margin:4px auto;opacity:.88;filter:drop-shadow(0 0 10px #bba77b33)}
 .archive-ten .death-moth svg{display:block;width:100%;height:auto;max-height:220px}
+
+/* Archives parasites, réservées au mode clé. */
+.archive-ten #day-ten-decoys{display:none}
+.archive-ten.existence-key-mode #day-ten-decoys{display:block;position:relative;z-index:3;width:min(780px,calc(100% - 36px));margin:clamp(55px,12vh,110px) auto 40px;color:#cbbba5}
+.archive-ten .ten-riddle{text-align:center;font:italic clamp(18px,3vw,26px)/1.65 Georgia,serif;text-shadow:0 0 12px #000}
+.archive-ten .ten-riddle p{margin:.15em 0}
+.archive-ten .ten-riddle .ten-question{margin:1.5em 0 2.5em;color:#d3b88e}
+.archive-ten .ten-fragments{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.archive-ten .ten-fragments a{display:flex;justify-content:space-between;gap:8px;padding:14px 12px;border:1px solid #957b574d;background:#0c0b12cc;color:#c9b391;text-decoration:none;font:12px/1.5 monospace}
+.archive-ten .ten-fragments a:hover,.archive-ten .ten-fragments a:focus-visible{border-color:#cfaa70;color:#f2ddba}
+.archive-ten.existence-key-mode .existence-key-hint{margin:40px auto}
