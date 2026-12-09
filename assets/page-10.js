@@ -22,7 +22,7 @@ const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
   });
 
   const afterSwitch = () => preview || Date.now() >= SWITCH_AUDIO_AT;
-  const desiredFile = () => afterSwitch() ? AUDIO_AFTER : '';
+  const desiredFile = () => afterSwitch() ? AUDIO_AFTER : AUDIO_BEFORE;
 
   function flash() {
     if (!afterSwitch()) return;
@@ -48,7 +48,7 @@ const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
   }
 
   async function play() {
-    if (!afterSwitch() || !currentFile || attempting || loadingError || !audio.paused) return;
+    if (!currentFile || attempting || loadingError || !audio.paused) return;
     attempting = true;
     try {
       await audio.play();
