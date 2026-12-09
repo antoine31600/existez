@@ -45,12 +45,15 @@ const LETTERS_BY_PITCH = [
   audio.src=MELODY_FILE;
   let trying=false;
   async function play(){
+   if(!(preview||Date.now()>=REVEAL_STAFF_AT)||!document.body.classList.contains('existence-key-mode')){audio.pause();return;}
    if(trying||!audio.paused)return;
    trying=true;
    try{await audio.play()}catch(e){/* Autoplay interdit ou fichier pas encore fourni. */}
    finally{trying=false}
   }
   play();
+  document.body.addEventListener('existence:key-mode',play);
+  setInterval(play,1000);
   document.addEventListener('pointerdown',play,{passive:true});
   document.addEventListener('keydown',play);
   window.addEventListener('pageshow',play);

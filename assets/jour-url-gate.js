@@ -44,6 +44,14 @@
   const allowed=preview || (now>=dayStart && (hasCode || (isNous && now>=dayStart) || now>=publicRelease || day<=5));
   if(allowed){
     document.documentElement.style.visibility='visible';
+    const addAmbiance=()=>{
+      const script=document.createElement('script');
+      script.src=new URL('ambiance-calendrier.js?v=1',tag.src).href;
+      script.dataset.ambianceDay=String(day);
+      document.body.append(script);
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addAmbiance,{once:true});
+    else addAmbiance();
     return;
   }
   const onReady=()=>{
