@@ -23,3 +23,6 @@
 .archive-ten .ten-fragments a{display:flex;justify-content:space-between;gap:8px;padding:14px 12px;border:1px solid #957b574d;background:#0c0b12cc;color:#c9b391;text-decoration:none;font:12px/1.5 monospace}
 .archive-ten .ten-fragments a:hover,.archive-ten .ten-fragments a:focus-visible{border-color:#cfaa70;color:#f2ddba}
 .archive-ten.existence-key-mode .existence-key-hint{margin:40px auto}
+
+/* Les fragments restent présents dans le code source, mais invisibles à l'écran. */
+.archive-ten .ten-fragments{display:none!important}
