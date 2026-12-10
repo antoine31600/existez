@@ -36,8 +36,7 @@
   body.append(nav);
   const notes={
    2:'La suite de la transmission n’est pas toujours visible sur la page.',
-   7:'Les couleurs se succèdent. À vous de découvrir ce qu’elles portent.',
-   10:'Écoutez ce que la transmission laisse entendre.'
+   7:'Les couleurs se succèdent. À vous de découvrir ce qu’elles portent.'
   };
   if(notes[day]){
    const hint=document.createElement('p');
