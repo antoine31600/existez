@@ -92,3 +92,15 @@ const AUDIO_AFTER = '../assets/audio/jour10-avant.mp3';
   setInterval(() => { if (selectFile()) play(); }, 1000);
   window.addEventListener('pageshow', () => { selectFile(); if (audio.paused) play(); });
 })();
+
+/* Même indice de survol que le fragment du jour VIII. */
+(() => {
+ if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+ const links=document.querySelectorAll('.ten-fragments a');
+ if(!links.length)return;
+ const dot=document.createElement('div');dot.className='ten-fragment-cursor';dot.setAttribute('aria-hidden','true');document.body.append(dot);
+ const hide=()=>dot.classList.remove('is-visible');
+ const move=e=>{dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';dot.classList.add('is-visible')};
+ for(const link of links){link.addEventListener('pointerenter',move);link.addEventListener('pointermove',move);link.addEventListener('pointerleave',hide);link.addEventListener('pointercancel',hide);link.addEventListener('click',hide)}
+ window.addEventListener('blur',hide);document.body.addEventListener('existence:key-mode',hide);
+})();

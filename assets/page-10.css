@@ -19,10 +19,15 @@
 .archive-ten .ten-riddle{text-align:center;font:italic clamp(18px,3vw,26px)/1.65 Georgia,serif;text-shadow:0 0 12px #000}
 .archive-ten .ten-riddle p{margin:.15em 0}
 .archive-ten .ten-riddle .ten-question{margin:1.5em 0 2.5em;color:#d3b88e}
-.archive-ten .ten-fragments{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-.archive-ten .ten-fragments a{display:flex;justify-content:space-between;gap:8px;padding:14px 12px;border:1px solid #957b574d;background:#0c0b12cc;color:#c9b391;text-decoration:none;font:12px/1.5 monospace}
-.archive-ten .ten-fragments a:hover,.archive-ten .ten-fragments a:focus-visible{border-color:#cfaa70;color:#f2ddba}
 .archive-ten.existence-key-mode .existence-key-hint{margin:40px auto}
 
-/* Les fragments restent présents dans le code source, mais invisibles à l'écran. */
-.archive-ten .ten-fragments{display:none!important}
+
+
+/* Zones de récupération invisibles, réparties autour du texte. */
+.archive-ten .ten-fragments{position:fixed;inset:0;pointer-events:none;z-index:4}
+.archive-ten .ten-fragments a{position:absolute;left:var(--fragment-x);top:var(--fragment-y);transform:translate(-50%,-50%);width:clamp(32px,5vw,76px);height:clamp(34px,7vh,86px);display:block;pointer-events:auto;background:transparent;border:0;box-shadow:none;text-decoration:none;outline:none}
+.archive-ten .ten-fragments a:focus-visible{outline:1px solid #bba681;outline-offset:3px}
+.archive-ten .ten-riddle{position:relative;z-index:5;pointer-events:none}
+.archive-ten .ten-fragment-cursor{position:fixed;left:0;top:0;width:5px;height:5px;border:0;background:#e8c783;border-radius:50%;box-shadow:0 0 5px #e8c78388;transform:translate(-50%,-50%);pointer-events:none;z-index:100;opacity:0}
+.archive-ten.existence-key-mode .ten-fragment-cursor.is-visible{opacity:1}
+@media(hover:hover) and (pointer:fine){.archive-ten .ten-fragments a{cursor:none}}
