@@ -4,7 +4,7 @@
 <script>
 (() => {
  'use strict';
- const day=20;
+ const day=19;
  const start=Date.UTC(2026,11,day-1,23,0,0);
  const preview=new URLSearchParams(location.search).get('apercu')===(day+1)+'decembre';
  if (Date.now()<start && !preview) {
@@ -12,6 +12,6 @@
   return;
  }
  try { sessionStorage.setItem('existence-route-'+day,"justice"); } catch (_) {}
- location.replace('../jour-20/'+location.search+location.hash);
+ location.replace('../jour-19/'+location.search+location.hash);
 })();
 </script></head><body></body></html>
