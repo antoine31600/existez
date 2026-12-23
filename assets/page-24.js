@@ -25,6 +25,8 @@ const PROTOTYPE_URL='';
   if(page)page.hidden=!started;
   if(first)first.hidden=!started||finale;
   if(second)second.hidden=!finale;
+  const index=document.querySelector('.last-index');
+  if(index)index.hidden=finale;
   if(locked)locked.hidden=started;
  }
  refresh();setInterval(refresh,1000);window.addEventListener('pageshow',refresh);
