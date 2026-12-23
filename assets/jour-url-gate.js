@@ -46,6 +46,7 @@
   if(allowed){
     document.documentElement.style.visibility='visible';
     const addAmbiance=()=>{
+      if(day===23)return;
       const script=document.createElement('script');
       script.src=new URL('ambiance-calendrier.js?v=2',tag.src).href;
       script.dataset.ambianceDay=String(day);
